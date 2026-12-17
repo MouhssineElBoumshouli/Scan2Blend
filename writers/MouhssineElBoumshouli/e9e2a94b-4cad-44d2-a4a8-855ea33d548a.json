@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:18:31.653Z",
+  "lastSyncAt": "2026-12-17T23:22:09.407Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -34,6 +34,22 @@
       ],
       "note": "Phase 1 migration + Phase 2 Virtual Bad Scanner & CNN Dataset Factory",
       "claimedAt": "2026-12-17T23:12:31.519Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "bef7029a-cef4-42ec-82c0-dff8e56f2269",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "src/scan2blend/augmentations.py",
+        "src/scan2blend/dataset_builder.py",
+        "scripts/build_dataset.py",
+        "tests/test_augmentations.py"
+      ],
+      "note": "Add offline multi-scan augmentation and physics-consistent online 2D/3D CNN augmentations",
+      "claimedAt": "2026-12-17T23:22:09.407Z",
       "releasedAt": null
     }
   ],
@@ -236,6 +252,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:18:14.754Z"
+    },
+    {
+      "activityId": "d678dc6c-2a26-4fb5-8f0c-aae651c2ce65",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed src/scan2blend/augmentations.py, src/scan2blend/dataset_builder.py, scripts/build_dataset.py and 1 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:22:09.407Z"
     }
   ]
 }
