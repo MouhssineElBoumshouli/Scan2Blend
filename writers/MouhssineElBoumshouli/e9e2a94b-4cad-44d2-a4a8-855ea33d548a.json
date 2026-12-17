@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:24:54.330Z",
+  "lastSyncAt": "2026-12-17T23:25:21.679Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -225,6 +225,32 @@
       },
       "automatic": true,
       "createdAt": "2026-12-17T23:24:54.330Z"
+    },
+    {
+      "handoffId": "b3253d98-b57d-443f-a298-516dc1c5d522",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Added two-level data augmentation: (1) offline multi-scan augmentation (--scans-per-object K) generating multiple distinct noisy tabletop scans per training object while enforcing strict object-level splits, and (2) physics-consistent online 2D+3D training augmentations in augmentations.py (exact 8x D4 Z-rotation + X-mirror symmetries updating both 6-view maps, surface normals, and 64^3 voxels, plus random 2D/3D cutouts, depth/normal noise, and bottom/side view dropout). Verified 4/4 symmetry unit tests and generated 260-scan pilot_aug in 35.4s (0.136s/sample).",
+      "left": "Generate full training dataset (e.g. 2,000 objects x 3 scans = 5,200 saved scans, ~12 min on laptop CPU) and build Phase 3 PyTorch CNNs + Colab Pro notebook + post-CNN Blender fitter.",
+      "risks": "Keep val/test splits strictly at 1 scan per unseen object (enforced in dataset_builder.py) so metrics never suffer from train-test leakage.",
+      "files": [
+        "src/scan2blend/augmentations.py",
+        "src/scan2blend/dataset_builder.py",
+        "scripts/build_dataset.py",
+        "tests/test_augmentations.py"
+      ],
+      "commit": "b4495d2fa4e3e6a7be03fecd03b63bd157516812",
+      "fileHashes": {
+        "src/scan2blend/augmentations.py": "23481d785bf5abd3eaae1896ae07a41c61955324",
+        "src/scan2blend/dataset_builder.py": "1c6b337256d0949c133d77f2da1e21c7ab680e82",
+        "scripts/build_dataset.py": "92298fe056cce180fb947c59499759b8194a287a",
+        "tests/test_augmentations.py": "a649cea11cbba58eeb906c5589a5e9b09f8340cd"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-17T23:25:21.679Z"
     }
   ],
   "activity": [
@@ -284,6 +310,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:22:09.407Z"
+    },
+    {
+      "activityId": "1b610bcb-fb3b-484c-9c00-4de0717de137",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:25:21.679Z"
     }
   ]
 }
