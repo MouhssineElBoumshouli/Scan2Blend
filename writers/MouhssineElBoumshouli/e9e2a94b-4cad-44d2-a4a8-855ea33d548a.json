@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "login": "MouhssineElBoumshouli",
+  "displayName": "MouhssineElBoumshouli",
+  "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+  "lastSyncAt": "2026-12-17T22:58:25.132Z",
+  "claims": [],
+  "tasks": [],
+  "notes": [],
+  "activity": [
+    {
+      "activityId": "7afc60b1-51b4-48fc-aaa8-72a61c91eb24",
+      "kind": "team.created",
+      "summary": "MouhssineElBoumshouli created team CNN with Yassine.",
+      "thread": null,
+      "createdAt": "2026-12-17T22:58:25.131Z"
+    }
+  ]
+}
