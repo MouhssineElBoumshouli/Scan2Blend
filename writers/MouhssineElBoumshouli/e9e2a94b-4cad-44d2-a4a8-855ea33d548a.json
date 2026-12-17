@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:25:37.146Z",
+  "lastSyncAt": "2026-12-17T23:28:40.427Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -50,6 +50,29 @@
       ],
       "note": "Add offline multi-scan augmentation and physics-consistent online 2D/3D CNN augmentations",
       "claimedAt": "2026-12-17T23:22:09.407Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "699552cc-5af4-41da-9c2b-d5ba77d80613",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "requirements.txt",
+        "src/scan2blend/models/__init__.py",
+        "src/scan2blend/models/datasets.py",
+        "src/scan2blend/models/losses.py",
+        "src/scan2blend/models/multiview_cnn.py",
+        "src/scan2blend/models/voxel_cnn.py",
+        "src/scan2blend/reconstruct.py",
+        "scripts/train_cnn.py",
+        "scripts/reconstruct_scan.py",
+        "notebooks/train_colab.ipynb",
+        "tests/test_phase3_pipeline.py"
+      ],
+      "note": "Phase 3: 2.5D Multi-View CNN, 3D Amodal Voxel CNN, primitive fitter -> Blender, Colab notebook & tests",
+      "claimedAt": "2026-12-17T23:28:40.427Z",
       "releasedAt": null
     }
   ],
@@ -322,6 +345,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:25:21.679Z"
+    },
+    {
+      "activityId": "28d77589-ba7f-453b-8a1f-f42b5d654894",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed requirements.txt, src/scan2blend/models/__init__.py, src/scan2blend/models/datasets.py and 8 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:28:40.427Z"
     }
   ]
 }
