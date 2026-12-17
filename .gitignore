@@ -1,0 +1,20 @@
+# Python / venv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Generated data, renders, and large binary outputs
+outputs/
+data/
+*.blend1
+*.npz
+*.ply
+*.glb
+*.step
+*.stl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
