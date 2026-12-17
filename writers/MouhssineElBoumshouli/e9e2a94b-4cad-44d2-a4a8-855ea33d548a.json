@@ -3,8 +3,40 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T22:58:25.132Z",
-  "claims": [],
+  "lastSyncAt": "2026-12-17T23:12:31.519Z",
+  "claims": [
+    {
+      "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        ".gitignore",
+        "README.md",
+        "requirements.txt",
+        "STRATEGY_AND_ARCHITECTURE.md",
+        "src/scan2blend/__init__.py",
+        "src/scan2blend/schema.py",
+        "src/scan2blend/sculta_runner.py",
+        "src/scan2blend/sculta_compiler.py",
+        "src/scan2blend/assembly_generator.py",
+        "src/scan2blend/blender_compiler.py",
+        "src/scan2blend/scan_simulator.py",
+        "src/scan2blend/canonicalize.py",
+        "src/scan2blend/feature_extract.py",
+        "src/scan2blend/dataset_builder.py",
+        "blender_scripts/build_blend.py",
+        "blender_scripts/verify_editability.py",
+        "scripts/run_phase1_demo.py",
+        "scripts/build_dataset.py",
+        "scripts/visualize_dataset_sample.py"
+      ],
+      "note": "Phase 1 migration + Phase 2 Virtual Bad Scanner & CNN Dataset Factory",
+      "claimedAt": "2026-12-17T23:12:31.519Z",
+      "releasedAt": null
+    }
+  ],
   "tasks": [],
   "notes": [],
   "activity": [
@@ -14,6 +46,16 @@
       "summary": "MouhssineElBoumshouli created team CNN with Yassine.",
       "thread": null,
       "createdAt": "2026-12-17T22:58:25.131Z"
+    },
+    {
+      "activityId": "ff73c846-f024-4d95-a7ec-a285cdcf1b5b",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed .gitignore, README.md, requirements.txt and 16 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:12:31.519Z"
     }
   ]
 }
