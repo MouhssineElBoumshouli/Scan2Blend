@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:33:22.647Z",
+  "lastSyncAt": "2026-12-17T23:42:40.882Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -80,8 +80,8 @@
     {
       "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
       "title": "Phase 1 migration + Phase 2 synthetic scanner & CNN dataset factory",
-      "status": "in_progress",
-      "note": "Building Phase 3 PyTorch CNNs, primitive reconstructor, Colab Pro notebook, and generating 2,000-object augmented dataset.",
+      "status": "done",
+      "note": "Phase 3 complete: 3 CNN models, reconstructor, Colab Pro notebook, RTX 3050 tests (4/4 pass), and full 5,200-scan dataset_2000 (0 failures) ready for Colab training.",
       "paths": [],
       "owner": "MouhssineElBoumshouli",
       "thread": {
@@ -89,7 +89,7 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:12:35.885Z",
-      "updatedAt": "2026-12-17T23:28:44.628Z"
+      "updatedAt": "2026-12-17T23:42:40.881Z"
     }
   ],
   "notes": [
@@ -300,6 +300,46 @@
       },
       "automatic": true,
       "createdAt": "2026-12-17T23:33:22.647Z"
+    },
+    {
+      "handoffId": "cf5709b1-12e2-437e-bf9c-994e3947215f",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Completed Phase 3 and generated the full 2,000-object x 3-scan augmented dataset (5,200/5,200 scans, 0 errors, 1.21 GB in 12m07s). Built 3 PyTorch CNN architectures (2.5D Multi-View ResNet-UNet + Grad-CAM, Fine-Tuned ImageNet ResNet-18 Multi-View UNet, and 3D Volumetric Amodal Conv3d U-Net), multi-task CE+Dice+Discriminative Instance losses, post-CNN primitive fitter to AssemblySpec JSON -> editable Blender 5.3 .blend, unified trainer, end-to-end scan CLI, and Colab Pro notebook. Verified 4/4 Phase 3 tests, RTX 3050 GPU smoke trains, and raw .ply -> CNN -> .blend+.step inference.",
+      "left": "Run full 30-35 epoch training of all 3 CNN models on Google Colab Pro (using data/dataset_2000.zip and notebooks/train_colab.ipynb), then Phase 4 real phone-scan tests (Polycam/KIRI .ply/.obj) via scripts/reconstruct_scan.py.",
+      "risks": "data/dataset_2000 (1.21 GB) and checkpoints stay local/Google Drive and are gitignored. Remember to copy the trained best.pt checkpoint back from Drive to run local inference.",
+      "files": [
+        "requirements.txt",
+        "src/scan2blend/models/__init__.py",
+        "src/scan2blend/models/datasets.py",
+        "src/scan2blend/models/losses.py",
+        "src/scan2blend/models/multiview_cnn.py",
+        "src/scan2blend/models/voxel_cnn.py",
+        "src/scan2blend/reconstruct.py",
+        "scripts/train_cnn.py",
+        "scripts/reconstruct_scan.py",
+        "notebooks/train_colab.ipynb",
+        "tests/test_phase3_pipeline.py"
+      ],
+      "commit": "b4495d2fa4e3e6a7be03fecd03b63bd157516812",
+      "fileHashes": {
+        "requirements.txt": "90cf3a1b2bce78ac3100a3fdb28aa4f35089303a",
+        "src/scan2blend/models/__init__.py": "353fff5d140c539bb2e962f40964a5c8da8aa272",
+        "src/scan2blend/models/datasets.py": "b35f3b18c745e43ea2ac46831d32260f09f5f6ab",
+        "src/scan2blend/models/losses.py": "0f10cf7632fba83beaa273650381b38fa4515d45",
+        "src/scan2blend/models/multiview_cnn.py": "4f1cf822fdb6d660d3276cb19e9da232db803097",
+        "src/scan2blend/models/voxel_cnn.py": "dec9f3d8868e0800b1ef63f090a3d6932680d870",
+        "src/scan2blend/reconstruct.py": "dc7dafe204654fdd1930e21d08bd2a825bc18d10",
+        "scripts/train_cnn.py": "b9799130d7a96a27b036a52ce490f8a01593d807",
+        "scripts/reconstruct_scan.py": "29f80725d3fe107de570697c3ee80f42eb421927",
+        "notebooks/train_colab.ipynb": "0bd5c776258f075ddd7f5945e01e7eec6edc462a",
+        "tests/test_phase3_pipeline.py": "4024be5a3e9895056d24a5fca79aa394fc3931de"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-17T23:42:40.599Z"
     }
   ],
   "activity": [
@@ -389,6 +429,26 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:28:44.628Z"
+    },
+    {
+      "activityId": "d7085554-b915-472e-be7d-37eb48b7608f",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:42:40.599Z"
+    },
+    {
+      "activityId": "30444ac6-e0c1-4933-95c4-8f068a16ab4f",
+      "kind": "task.updated",
+      "summary": "MouhssineElBoumshouli moved task \"Phase 1 migration + Phase 2 synthetic scanner & CNN dataset factory\" to done.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:42:40.881Z"
     }
   ]
 }
