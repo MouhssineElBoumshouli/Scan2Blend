@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:16:53.103Z",
+  "lastSyncAt": "2026-12-17T23:18:14.754Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -41,8 +41,8 @@
     {
       "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
       "title": "Phase 1 migration + Phase 2 synthetic scanner & CNN dataset factory",
-      "status": "in_progress",
-      "note": null,
+      "status": "done",
+      "note": "Phase 1 (3/3 Blender 5.3 editability PASS) and Phase 2 (100/100 pilot_100 corrupted scans generated & visually verified) complete.",
       "paths": [],
       "owner": "MouhssineElBoumshouli",
       "thread": {
@@ -50,7 +50,7 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:12:35.885Z",
-      "updatedAt": "2026-12-17T23:12:35.885Z"
+      "updatedAt": "2026-12-17T23:18:14.754Z"
     }
   ],
   "notes": [
@@ -133,6 +133,60 @@
       },
       "automatic": true,
       "createdAt": "2026-12-17T23:16:53.103Z"
+    },
+    {
+      "handoffId": "d0b32c38-f128-4695-8820-fa97016a02cf",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Migrated verified Phase 1 (universal AssemblySpec IR, Sculta compiler, random 3D assembly generator, native Blender 5.3 Geometry Nodes/Modifier compiler, +25% slider editability tests) into CNN with Yassine and implemented Phase 2 (Open3D Embree Virtual Bad Scanner, RANSAC/PCA canonicalizer, 6-view 128x128 geometric map + 64^3 amodal 3D voxel extractor, batch dataset builder, and diagnostic visualizer). Verified 3/3 Phase 1 Blender builds and 100/100 Phase 2 corrupted pilot samples (0.174s/sample, 244 KB/npz).",
+      "left": "Phase 3: PyTorch 2.5D Multi-View Conv2d U-Net + 3D Conv3d Amodal U-Net training scripts (Google Colab Pro), post-CNN primitive fitting back to AssemblySpec JSON, and Phase 4 real phone scan tests.",
+      "risks": "Large datasets (>5k samples) should stay out of Git (.gitignore excludes data/ and outputs/). Tabletop RANSAC may leave sparse ring clutter on steep (>7 deg) tilts, which is acceptable for Sim-to-Real robustness.",
+      "files": [
+        ".gitignore",
+        "README.md",
+        "requirements.txt",
+        "STRATEGY_AND_ARCHITECTURE.md",
+        "src/scan2blend/schema.py",
+        "src/scan2blend/sculta_runner.py",
+        "src/scan2blend/sculta_compiler.py",
+        "src/scan2blend/assembly_generator.py",
+        "src/scan2blend/blender_compiler.py",
+        "src/scan2blend/scan_simulator.py",
+        "src/scan2blend/canonicalize.py",
+        "src/scan2blend/feature_extract.py",
+        "src/scan2blend/dataset_builder.py",
+        "blender_scripts/build_blend.py",
+        "blender_scripts/verify_editability.py",
+        "scripts/run_phase1_demo.py",
+        "scripts/build_dataset.py",
+        "scripts/visualize_dataset_sample.py"
+      ],
+      "commit": "b4495d2fa4e3e6a7be03fecd03b63bd157516812",
+      "fileHashes": {
+        ".gitignore": "9288191524c35da972bddebf928e4df3be7ae9ee",
+        "README.md": "686c349e3871f98756d5f145f72f8fa981c326b5",
+        "requirements.txt": "49cbdc2c39be27a77f551df32ca51d437037fb08",
+        "STRATEGY_AND_ARCHITECTURE.md": "caae1ee0c65a8ba5d2781744f6343a6efcf2c425",
+        "src/scan2blend/schema.py": "9d14b80cbbd8f5273ecc720cc24f90d94a66e9ed",
+        "src/scan2blend/sculta_runner.py": "ac58ae0610651f69dc50041073c6966820fd3323",
+        "src/scan2blend/sculta_compiler.py": "53bb0822251eb75fa2d1d55f3e1aa125c79a981d",
+        "src/scan2blend/assembly_generator.py": "9a4cba1d690448c3b6a76f426d27e25f0b7af665",
+        "src/scan2blend/blender_compiler.py": "e5d82c631ebe787bd90948bb360bb162499db5fa",
+        "src/scan2blend/scan_simulator.py": "fd32322dab483e2620ad77b7d1e4a7d4c763226f",
+        "src/scan2blend/canonicalize.py": "c44baeeb01ab4dd6a2c791d9a617e50b8b814a84",
+        "src/scan2blend/feature_extract.py": "382a3ea638cd7451d41071f77c5755e8947ee351",
+        "src/scan2blend/dataset_builder.py": "42def809f3dea83a8bc829e8ced8afdbadf2209b",
+        "blender_scripts/build_blend.py": "301a69caa50891585cb34cfd53196b491cffe85d",
+        "blender_scripts/verify_editability.py": "50bcaaac0d4e2a4a24f3d21236a7d777e6440999",
+        "scripts/run_phase1_demo.py": "5eaf7a7add6f72b9d77f3fed0d4a0d4e9648bafa",
+        "scripts/build_dataset.py": "8616a3bb8b11e92fdfb8fce6017364185a94699f",
+        "scripts/visualize_dataset_sample.py": "68cdc3e370610a3475efa3122d2840cf2b1ced4d"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-17T23:18:14.699Z"
     }
   ],
   "activity": [
@@ -162,6 +216,26 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:12:35.885Z"
+    },
+    {
+      "activityId": "ffae9310-11f2-4aa6-b59c-a29308c60b68",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:18:14.699Z"
+    },
+    {
+      "activityId": "43f391ba-c541-4cb5-b9bd-199d3cd71dfa",
+      "kind": "task.updated",
+      "summary": "MouhssineElBoumshouli moved task \"Phase 1 migration + Phase 2 synthetic scanner & CNN dataset factory\" to done.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:18:14.754Z"
     }
   ]
 }
