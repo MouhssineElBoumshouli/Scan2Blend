@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:12:31.519Z",
+  "lastSyncAt": "2026-12-17T23:12:35.885Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -37,7 +37,22 @@
       "releasedAt": null
     }
   ],
-  "tasks": [],
+  "tasks": [
+    {
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "title": "Phase 1 migration + Phase 2 synthetic scanner & CNN dataset factory",
+      "status": "in_progress",
+      "note": null,
+      "paths": [],
+      "owner": "MouhssineElBoumshouli",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:12:35.885Z",
+      "updatedAt": "2026-12-17T23:12:35.885Z"
+    }
+  ],
   "notes": [],
   "activity": [
     {
@@ -56,6 +71,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:12:31.519Z"
+    },
+    {
+      "activityId": "9562753e-aca8-449c-8ed8-43353f780de6",
+      "kind": "task.created",
+      "summary": "MouhssineElBoumshouli created task \"Phase 1 migration + Phase 2 synthetic scanner & CNN dataset factory\".",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-17T23:12:35.885Z"
     }
   ]
 }
