@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T16:48:20.901Z",
+  "lastSyncAt": "2026-12-18T17:22:31.747Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -147,6 +147,25 @@
       ],
       "note": "Same task: also cut the base straight and close it, fix preview framing",
       "claimedAt": "2026-12-18T16:46:11.230Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "44b2a4b8-a9a1-4dd5-af23-bb3c0d5bf089",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "src/scan2blend/isolate.py",
+        "src/scan2blend/part_split.py",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_cleanup.py",
+        "tests/test_isolate.py",
+        "tests/test_part_split.py"
+      ],
+      "note": "Handle pre-cropped scans, fix lid hole, separate parts (cap/handle/lid) from the body",
+      "claimedAt": "2026-12-18T17:22:31.747Z",
       "releasedAt": null
     }
   ],
@@ -733,6 +752,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T16:48:13.766Z"
+    },
+    {
+      "activityId": "2d302692-3d12-4719-ad04-d6b7ec6efd5f",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed src/scan2blend/isolate.py, src/scan2blend/part_split.py, scripts/edit_real_scan.py and 4 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T17:22:31.747Z"
     }
   ]
 }
