@@ -3,7 +3,7 @@
   "login": "Yassine-Benchekroun",
   "displayName": "Yassine-Benchekroun",
   "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
-  "lastSyncAt": "2026-12-18T00:15:45.059Z",
+  "lastSyncAt": "2026-12-18T00:15:50.206Z",
   "claims": [
     {
       "claimId": "d3a62848-0901-4ffd-8227-eab871e39567",
@@ -16,6 +16,7 @@
       ],
       "note": "Add hi.txt containing hi",
       "branch": "elbo/add-hi-text-file",
+      "pushedCommit": "deac96d358ec7730ae53091abc0f0a637e22ad62",
       "claimedAt": "2026-12-18T00:15:06.540Z",
       "releasedAt": null
     }
