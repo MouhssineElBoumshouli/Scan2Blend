@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T23:08:41.105Z",
+  "lastSyncAt": "2026-12-18T23:29:33.459Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -829,6 +829,35 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T22:55:35.764Z"
+    },
+    {
+      "handoffId": "1c0b5565-cc04-4c17-9eb4-b2e7db6c1fb8",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Version 1.2 polish. Blender files open zoomed in with a visible part selected and its sliders showing; cages follow their part. The app opens Blender with OpenGL (Vulkan crashes on Mouhssine's NVIDIA driver), requires Blender 5.3+, accepts only .glb or .zip, and refreshes unedited samples after an update. README has limits and future work (own scanning).",
+      "left": "Not committed or pushed. PR #2 needs Yassine's approval. Then publish 1.2 and make slides.",
+      "risks": "Double-clicking an exported .blend still uses Vulkan. .obj and .ply gave bad results, so they were removed.",
+      "files": [
+        "blender_scripts/build_real_mesh_blend.py",
+        "src/scan2blend/blender_compiler.py",
+        "app",
+        "tests/test_app_jobs.py",
+        "packaging/installer.iss",
+        "README.md"
+      ],
+      "commit": "d4b04d1c10c6c6379a6e86a9e82beb615dd7a7a0",
+      "fileHashes": {
+        "blender_scripts/build_real_mesh_blend.py": "2446fb7050472a7c0b83f4ec428450bf50f0c80c",
+        "src/scan2blend/blender_compiler.py": "5d14349fce19c8a2cf6f2ade8f884fd77e82838c",
+        "tests/test_app_jobs.py": "3b76035ee470a1f178523396dc38c6a5b54d5daf",
+        "packaging/installer.iss": "12e8faff114438a113860c8ec9339e5df31bb663",
+        "README.md": "0dd8c68d249f2c2cf69c8a8d61fc82511d3dd874"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T23:29:33.459Z"
     }
   ],
   "activity": [
@@ -1138,6 +1167,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T23:08:41.104Z"
+    },
+    {
+      "activityId": "3484b600-045d-48ef-8b72-079d28373418",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T23:29:33.459Z"
     }
   ]
 }
