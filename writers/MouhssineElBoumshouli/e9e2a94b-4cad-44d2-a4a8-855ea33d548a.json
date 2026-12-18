@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T17:40:43.073Z",
+  "lastSyncAt": "2026-12-18T17:52:40.801Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -207,6 +207,30 @@
       ],
       "note": "Double-click local app for the class demo: drop a scan, see what the CNN finds, open in Blender",
       "claimedAt": "2026-12-18T17:32:06.892Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "e7d9187b-ae56-4e6f-a453-4e52cfe367b1",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "app/server.py",
+        "app/jobs.py",
+        "app/desktop.py",
+        "app/paths.py",
+        "app/static",
+        "packaging",
+        "scripts/edit_real_scan.py",
+        "src/scan2blend/pipeline.py",
+        "Scan2Blend.bat",
+        "README.md",
+        ".gitignore",
+        "tests/test_app_jobs.py"
+      ],
+      "note": "Redesign the app's interface and package it as a Windows installer with its own window",
+      "claimedAt": "2026-12-18T17:52:40.800Z",
       "releasedAt": null
     }
   ],
@@ -952,6 +976,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T17:40:35.578Z"
+    },
+    {
+      "activityId": "1c0fa85e-863e-48e4-a2fa-db65ac45b7e4",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed app/server.py, app/jobs.py, app/desktop.py and 9 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T17:52:40.800Z"
     }
   ]
 }
