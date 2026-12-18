@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T17:52:40.801Z",
+  "lastSyncAt": "2026-12-18T18:15:25.513Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -717,6 +717,36 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T17:40:43.073Z"
+    },
+    {
+      "handoffId": "7ab00f9c-6f3b-44c5-b918-d2037b9a2792",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Redesigned the Scan2Blend app (own window, new gallery and studio pages) and added packaging/ which builds dist\\Scan2Blend-Setup.exe. Tested the installed copy: upload, failed scan, rename, delete, Open in Blender, closing mid-scan, update, uninstall.",
+      "left": "Not committed or pushed yet. Try the installer on a clean laptop. Slides for the presentation.",
+      "risks": "The installer is unsigned, so Windows may warn. open3d needs dash, plotly and flask: do not exclude them in scan2blend.spec. \"3 objects/\" holds personal scans: do not commit.",
+      "files": [
+        "app",
+        "packaging",
+        "README.md",
+        "Scan2Blend.bat",
+        ".gitignore",
+        "scripts/edit_real_scan.py",
+        "tests/test_app_jobs.py"
+      ],
+      "commit": "4a8d575b0147ddf2d5a26ee70c6815a7351b61a1",
+      "fileHashes": {
+        "README.md": "58c29e21fcb6d286f271c8b3c284a46301263e5e",
+        "Scan2Blend.bat": "8c8efdadc4645dbb63620b7cc1754fbf4341128b",
+        ".gitignore": "a07326f6dc0a5ec4874852b7e3dc11b04d7abbec",
+        "scripts/edit_real_scan.py": "1b7d6e57c1f8fecf5f54156261581aefc07520d3",
+        "tests/test_app_jobs.py": "ae40317119d4aaef96efd14cebc4236697810a35"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T18:15:25.513Z"
     }
   ],
   "activity": [
@@ -986,6 +1016,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T17:52:40.800Z"
+    },
+    {
+      "activityId": "a7a85d65-0d49-4857-a0a4-0e3088983534",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T18:15:25.513Z"
     }
   ]
 }
