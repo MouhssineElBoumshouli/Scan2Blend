@@ -1,8 +1,8 @@
-; Inno Setup recipe. Run through packaging/build.ps1.
+; Inno Setup recipe. Run through packaging/build.ps1, which passes AppVersion.
 [Setup]
 AppId={{7C1E6E0B-3B0E-4B53-9A44-5C2B1E0D5A21}
 AppName=Scan2Blend
-AppVersion=1.1.0
+AppVersion={#AppVersion}
 AppPublisher=Scan2Blend
 ; Per user, so nobody needs an administrator password.
 PrivilegesRequired=lowest
@@ -42,3 +42,11 @@ Name: "{autodesktop}\Scan2Blend"; Filename: "{app}\Scan2Blend.exe"; Tasks: deskt
 
 [Run]
 Filename: "{app}\Scan2Blend.exe"; Description: "Open Scan2Blend"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Scan2Blend.exe"; Flags: nowait; Check: ReopenAfterUpdate
+
+[Code]
+// The Update button in the app passes /REOPEN=1.
+function ReopenAfterUpdate: Boolean;
+begin
+  Result := ExpandConstant('{param:REOPEN|0}') = '1';
+end;

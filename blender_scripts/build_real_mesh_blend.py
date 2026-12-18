@@ -33,7 +33,7 @@ from pathlib import Path
 import bmesh
 import bpy
 import numpy as np
-from mathutils import Vector
+from mathutils import Quaternion, Vector
 from mathutils.kdtree import KDTree
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -190,7 +190,9 @@ def _attach_live_edit_modifiers(
     lat_data.points_w = 3
     lat_obj = bpy.data.objects.new(f"{obj.name}_Lattice", lat_data)
     deformers_col.objects.link(lat_obj)
-    lat_obj.location = obj.matrix_world @ center
+    # The cage follows its object: left behind, it would bend the object as it moves away.
+    lat_obj.parent = obj
+    lat_obj.location = center
     lat_obj.scale = Vector((max(dim.x * 1.05, 0.01), max(dim.y * 1.05, 0.01), max(dim.z * 1.05, 0.01)))
     lat_obj.display_type = "WIRE"
     lat_obj.hide_render = True
@@ -249,6 +251,28 @@ def _create_sculpt_quad_copy(
     return dup_obj
 
 
+def _open_ready_to_edit(target: bpy.types.Object, center: Vector, radius: float, rotation: Quaternion) -> None:
+    """Make the file open zoomed in, with one visible object selected and its sliders showing."""
+    for obj in bpy.context.view_layer.objects:
+        obj.select_set(obj == target)
+        if obj.type != "MESH":
+            # Cages, lamps and camera still work; the eye icon in the list brings them back.
+            obj.hide_set(True)
+    bpy.context.view_layer.objects.active = target
+    for screen in bpy.data.screens:
+        for area in screen.areas:
+            space = area.spaces.active
+            if area.type == "VIEW_3D":
+                # Material preview shows the photo texture.
+                space.shading.type = "MATERIAL"
+                space.region_3d.view_perspective = "PERSP"
+                space.region_3d.view_location = center
+                space.region_3d.view_rotation = rotation
+                space.region_3d.view_distance = radius * 4.0
+            elif area.type == "PROPERTIES":
+                space.context = "MODIFIER"
+
+
 def _setup_studio_and_viewport(objs: list[bpy.types.Object], studio_col: bpy.types.Collection) -> None:
     bpy.context.view_layer.update()
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -303,13 +327,7 @@ def _setup_studio_and_viewport(objs: list[bpy.types.Object], studio_col: bpy.typ
         bg.inputs["Color"].default_value = (0.14, 0.16, 0.19, 1.0)
         bg.inputs["Strength"].default_value = 0.45
 
-    # Set any existing 3D viewport shading to MATERIAL preview so 4K texture displays immediately
-    for screen in bpy.data.screens:
-        for area in screen.areas:
-            if area.type == "VIEW_3D":
-                for space in area.spaces:
-                    if space.type == "VIEW_3D":
-                        space.shading.type = "MATERIAL"
+    _open_ready_to_edit(objs[-1], center, radius, (center - cam_pos).to_track_quat("-Z", "Y"))
 
 
 def main() -> None:

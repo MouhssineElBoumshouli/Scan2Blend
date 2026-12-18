@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
-from app import results
+from app import results, updates
 from app.jobs import MAX_SCAN_BYTES, BadScan
 from app.paths import CHECKPOINT, RESULTS, ROOT, STATIC, stop_sharing_dlls
 
@@ -38,7 +38,7 @@ def setup_problem() -> dict | None:
     try:
         find_blender_binary()
     except FileNotFoundError:
-        text = "Scan2Blend needs Blender 5, which is free. Install it, then start Scan2Blend again."
+        text = "Scan2Blend needs Blender 5.3 or newer, which is free. Install it, then start Scan2Blend again."
         return {"text": text, "needsBlender": True}
     return None
 
@@ -84,6 +84,10 @@ class Handler(BaseHTTPRequestHandler):
         path = unquote(urlparse(self.path).path)
         if path == "/api/home":
             return self._json({"results": results.finished(), "problem": setup_problem()})
+        if path == "/api/update":
+            return self._json(updates.check())
+        if path == "/api/update-progress":
+            return self._json(updates.progress)
         if path.startswith("/files/"):
             return self._file(RESULTS, path.removeprefix("/files/"))
         if not path.startswith("/api/"):
@@ -104,10 +108,13 @@ class Handler(BaseHTTPRequestHandler):
         if action == "get-blender":
             webbrowser.open(BLENDER_DOWNLOAD)
             return self._json({})
+        if action == "update":
+            return self._update()
         if not results.exists(name):
             return self._not_found()
         if action == "open":
-            subprocess.Popen([find_blender_binary(), str(results.blend_file(name))])
+            # Blender's default, Vulkan, crashes on some NVIDIA drivers; OpenGL runs everywhere.
+            subprocess.Popen([find_blender_binary(), "--gpu-backend", "opengl", str(results.blend_file(name))])
         elif action == "delete":
             results.delete(name)
         elif action == "rename":
@@ -121,6 +128,11 @@ class Handler(BaseHTTPRequestHandler):
             return self._not_found()
         self._json({})
 
+    def _update(self) -> None:
+        if not updates.start():
+            return self._error("Scan2Blend is busy. Update when it is finished.", HTTPStatus.CONFLICT)
+        self._json({})
+
     def _upload(self) -> None:
         data = self._body(MAX_SCAN_BYTES)
         if not data:
@@ -128,7 +140,7 @@ class Handler(BaseHTTPRequestHandler):
         if problem := setup_problem():
             return self._error(problem["text"])
         if not results.busy.acquire(blocking=False):
-            return self._error("Another scan is still running. Wait for it to finish.", HTTPStatus.CONFLICT)
+            return self._error("Scan2Blend is busy with a scan or an update. Wait for it to finish.", HTTPStatus.CONFLICT)
         try:
             name = results.start(unquote(self.headers.get("X-Filename") or ""), data)
         except BadScan as bad:
@@ -151,4 +163,5 @@ def create(port: int) -> Server:
     server = Server(("127.0.0.1", port), Handler)
     stop_sharing_dlls()
     results.prepare()
+    updates.clean_up()
     return server

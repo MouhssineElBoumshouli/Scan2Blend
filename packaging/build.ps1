@@ -33,6 +33,7 @@ foreach ($name in $samples) {
 Assert-Success 'PyInstaller'
 # Loads every library, so a missing one stops the build here and not on someone's laptop.
 & "$build\dist\Scan2Blend\scan2blend-worker.exe" --help | Out-Null; Assert-Success 'Starting the worker'
-& $iscc /Qp "$PSScriptRoot\installer.iss"
+$version = [regex]::Match((Get-Content "$root\app\updates.py" -Raw), 'VERSION = "([\d.]+)"').Groups[1].Value
+& $iscc /Qp "/DAppVersion=$version" "$PSScriptRoot\installer.iss"
 Assert-Success 'Inno Setup'
 Get-Item "$root\dist\Scan2Blend-Setup.exe" | Select-Object FullName, @{ n = 'MB'; e = { [math]::Round($_.Length / 1MB) } }

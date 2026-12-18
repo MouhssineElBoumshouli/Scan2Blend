@@ -1,6 +1,7 @@
 import { attempt, post, say } from '/js/api.js';
 import { showGallery } from '/js/gallery.js';
 import { closeStudio, openStudio } from '/js/studio.js';
+import { offerUpdate } from '/js/update.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -41,3 +42,4 @@ addEventListener('drop', (event) => {
 });
 
 attempt(goHome)();
+offerUpdate().catch(console.error);

@@ -12,7 +12,19 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.jobs import STEPS, BadScan, current_step, job_name, read_upload, title_from_filename, viewer_points  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from app.jobs import (  # noqa: E402
+    STEPS,
+    BadScan,
+    current_step,
+    is_untouched_old_sample,
+    job_name,
+    read_upload,
+    title_from_filename,
+    viewer_points,
+)
+from scan2blend.blender_compiler import blender_version  # noqa: E402
 
 
 def _zip(*names: str) -> bytes:
@@ -40,6 +52,7 @@ class AppJobTests(unittest.TestCase):
     def test_bad_uploads_are_explained(self) -> None:
         cases = [
             ("a.txt", b"x"),
+            ("a.obj", b"v 0 0 0"),
             ("a.glb", b"nope"),
             ("a.zip", b"nope"),
             ("a.zip", _zip()),
@@ -48,6 +61,17 @@ class AppJobTests(unittest.TestCase):
         for name, data in cases:
             with self.subTest(name=name), self.assertRaises(BadScan):
                 read_upload(name, data)
+
+    def test_update_replaces_only_samples_nobody_edited(self) -> None:
+        self.assertTrue(is_untouched_old_sample(made=100, saved=100.5, shipped=900))
+        self.assertFalse(is_untouched_old_sample(made=100, saved=400, shipped=900), "edited in Blender")
+        self.assertFalse(is_untouched_old_sample(made=900, saved=900, shipped=900), "already up to date")
+
+    def test_blender_version_is_read_from_its_folder(self) -> None:
+        self.assertEqual(blender_version(["license", "5.3", "blender.exe"]), (5, 3))
+        self.assertGreater(blender_version(["5.10"]), blender_version(["5.3"]))
+        self.assertLess(blender_version(["4.5", "python3.11.dll"]), (5, 3))
+        self.assertIsNone(blender_version(["blender.exe"]))
 
     def test_steps_follow_the_log(self) -> None:
         log = ""

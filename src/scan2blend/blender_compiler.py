@@ -4,37 +4,67 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import shutil
 import subprocess
+from collections.abc import Iterable
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
 
+# Older versions cannot open the files that this one saves.
+MIN_BLENDER = (5, 3)
+
+
+def blender_version(folder_names: Iterable[str]) -> tuple[int, int] | None:
+    """Read the version from the names beside blender.exe: it keeps its data in a folder like `5.3`."""
+    found = [re.fullmatch(r"(\d+)\.(\d+)", name) for name in folder_names]
+    return max(((int(m[1]), int(m[2])) for m in found if m), default=None)
+
+
+def _version_at(exe: Path) -> tuple[int, int] | None:
+    return blender_version(p.name for p in exe.parent.iterdir())
+
+
+def _registered_blender() -> list[Path]:
+    """The Blender that Windows opens .blend files with, wherever it was installed."""
+    if os.name != "nt":
+        return []
+    import winreg
+
+    try:
+        program = winreg.QueryValue(winreg.HKEY_CLASSES_ROOT, ".blend")
+        command = winreg.QueryValue(winreg.HKEY_CLASSES_ROOT, rf"{program}\shell\open\command")
+    except OSError:
+        return []
+    exe = re.match(r'"?(.+?\.exe)', command, re.IGNORECASE)
+    return [Path(exe[1]).with_name("blender.exe")] if exe else []
+
+
 def find_blender_binary(explicit_path: str | Path | None = None) -> str:
-    """Locate Blender 5.x executable on Windows/macOS/Linux."""
+    """Locate Blender 5.3 or newer on Windows/macOS/Linux."""
+    if explicit_path and Path(explicit_path).is_file():
+        return str(explicit_path)
     candidates: list[Path] = []
-    if explicit_path:
-        candidates.append(Path(explicit_path))
     if env_bin := os.environ.get("BLENDER_BIN"):
         candidates.append(Path(env_bin))
     if which := shutil.which("blender"):
         candidates.append(Path(which))
 
-    # Common Windows install paths (prefer newest version first)
-    bf_root = Path(r"C:\Program Files\Blender Foundation")
-    if bf_root.is_dir():
-        for sub in sorted(bf_root.glob("Blender *"), reverse=True):
-            candidates.append(sub / "blender.exe")
+    installed = list(Path(r"C:\Program Files\Blender Foundation").glob("Blender */blender.exe"))
+    candidates += sorted(installed, key=lambda exe: _version_at(exe) or (0, 0), reverse=True)
+    candidates += _registered_blender()
+    candidates.append(Path(r"C:\Program Files (x86)\Steam\steamapps\common\Blender\blender.exe"))
 
     candidates.append(Path("/Applications/Blender.app/Contents/MacOS/Blender"))
 
     for cand in candidates:
-        if cand.is_file():
+        if cand.is_file() and (_version_at(cand) or MIN_BLENDER) >= MIN_BLENDER:
             return str(cand)
 
     raise FileNotFoundError(
-        "Could not locate Blender executable. Install Blender or set BLENDER_BIN."
+        "Could not find Blender 5.3 or newer. Install it or set BLENDER_BIN."
     )
 
 

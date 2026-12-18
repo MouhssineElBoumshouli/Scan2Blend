@@ -9,7 +9,7 @@ from pathlib import PurePosixPath
 
 import numpy as np
 
-SCAN_TYPES = (".glb", ".obj", ".ply")
+SCAN_TYPES = (".glb",)
 MAX_SCAN_BYTES = 300 * 1024 * 1024
 VIEWER_POINTS = 14_000
 STEPS = ["Reading the scan", "Finding the object and running the CNN", "Building the Blender file"]
@@ -27,6 +27,15 @@ def job_name(filename: str, taken: set[str]) -> str:
     while name in taken:
         name, number = f"{base}-{number}", number + 1
     return name
+
+
+def is_untouched_old_sample(made: float, saved: float, shipped: float) -> bool:
+    """Times: the copy's finish, the last save of its Blender file, the finish of the newly shipped one.
+
+    Saving in Blender moves `saved` past `made`; that work must never be replaced. The minute of
+    margin is there because building the installer writes these files in any order.
+    """
+    return saved <= made + 60 and made < shipped
 
 
 def clean_title(text: str) -> str:
@@ -59,7 +68,7 @@ def read_upload(filename: str, data: bytes) -> tuple[str, bytes]:
     if suffix == ".zip":
         suffix, data = _unzip_scan(data)
     if suffix not in SCAN_TYPES:
-        raise BadScan("Use a .glb, .obj or .ply scan, or a .zip with one inside.")
+        raise BadScan("Use a .glb scan, or a .zip with one inside.")
     if suffix == ".glb" and data[:4] != b"glTF":
         raise BadScan("This .glb file is damaged. Export the scan again.")
     return suffix, data

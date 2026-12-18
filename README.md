@@ -1,16 +1,18 @@
 # Scan2Blend
 
-Scan2Blend aims to turn a scan of an arbitrary object into an editable Blender 5.3 `.blend` project and a `.step` CAD model. The long-term goal is a CNN-driven pipeline with live slider controls for editing the reconstructed parts.
+Scan2Blend takes a 3D scan of an object (a `.glb` file, for example from the Polycam phone app) and turns it into a Blender file you can edit. A 3D convolutional neural network looks at the scan and suggests its parts. Each part that has a real crease around it becomes its own Blender object, with its photo texture and sliders to reshape it.
 
 ## Use the app
 
 Run `Scan2Blend-Setup.exe`. It needs Windows 10 or 11 (64-bit), no administrator password, and no graphics card. Install [Blender 5.3](https://www.blender.org/download/) as well; it is free.
 
-1. Drop in a phone scan (`.glb`, `.obj`, `.ply`, or a `.zip` holding one).
+1. Drop in a phone scan (a `.glb`, or a `.zip` holding one).
 2. See what the CNN finds, then the separate parts.
 3. Click **Open in Blender** to edit each part, or **Export .blend** to save the file and take it to another computer.
 
-Everything runs on your own computer, without internet. Your objects are kept in `%LOCALAPPDATA%\Scan2Blend\objects`, and stay there if you uninstall the app.
+When a new version is out, an **Update** button appears at the top of the app.
+
+Everything runs on your own computer. The app works without internet; it only goes online to ask GitHub whether there is a new version, and to download it when you click Update. Your objects are kept in `%LOCALAPPDATA%\Scan2Blend\objects`, and stay there if you uninstall the app.
 
 The installer is not signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
 
@@ -25,6 +27,19 @@ powershell -ExecutionPolicy Bypass -File packaging\build.ps1
 ```
 
 This needs [uv](https://docs.astral.sh/uv/), the trained model, and the four sample objects in `outputs/app/`. It writes `dist\Scan2Blend-Setup.exe`.
+
+To release a new version: raise `VERSION` in `app/updates.py`, build, then publish a GitHub release tagged with that version (like `v1.3.0`) holding that file.
+
+## Limits
+
+- The CNN learned from 2,000 computer-made objects, so its suggestions on real scans are rough. The crease check decides which ones become parts.
+- An object without a clear crease stays in one piece.
+- Sizes come from the scan. Phone scans without a depth sensor can be several times too big or too small; scale the object in Blender.
+
+## Future work
+
+- **Our own scanning.** Today the scan comes from another app. The plan is to take 40 to 80 photos with any phone and build the 3D scan inside Scan2Blend, on top of an existing photogrammetry tool such as COLMAP or Meshroom.
+- **Retrain the CNN** on the corrected part labels, and on real scans as well as computer-made ones.
 
 ## Setup
 

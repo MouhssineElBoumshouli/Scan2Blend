@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import filecmp
 import shutil
 import subprocess
 import threading
@@ -9,7 +10,16 @@ from pathlib import Path
 
 import numpy as np
 
-from app.jobs import STEPS, clean_title, current_step, job_name, read_upload, title_from_filename, viewer_points
+from app.jobs import (
+    STEPS,
+    clean_title,
+    current_step,
+    is_untouched_old_sample,
+    job_name,
+    read_upload,
+    title_from_filename,
+    viewer_points,
+)
 from app.paths import CHECKPOINT, RESULTS, ROOT, SAMPLES, pipeline_command
 
 busy = threading.Lock()
@@ -22,9 +32,21 @@ def prepare() -> None:
         if SAMPLES.is_dir():
             shutil.copytree(SAMPLES, RESULTS)
         RESULTS.mkdir(parents=True, exist_ok=True)
+    _update_samples()
     for folder in RESULTS.iterdir():
         if folder.is_dir() and not (folder / "done").exists():
             shutil.rmtree(folder, ignore_errors=True)
+
+
+def _update_samples() -> None:
+    """After an app update, refresh the samples the user kept and has not edited."""
+    for new in SAMPLES.iterdir() if SAMPLES.is_dir() else []:
+        old = RESULTS / new.name
+        if not (old / "done").is_file() or not filecmp.cmp(new / "scan.glb", old / "scan.glb", shallow=False):
+            continue
+        times = (p.stat().st_mtime for p in (old / "done", blend_file(new.name), new / "done"))
+        if is_untouched_old_sample(*times):
+            shutil.copytree(new, old, dirs_exist_ok=True)
 
 
 def exists(name: str) -> bool:
