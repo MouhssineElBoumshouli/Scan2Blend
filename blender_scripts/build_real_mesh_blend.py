@@ -39,7 +39,7 @@ from mathutils.kdtree import KDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from real_mesh_cleanup import cut_out_object  # noqa: E402
-from real_mesh_parts import pull_apart, render_part_colors, split_into_parts  # noqa: E402
+from real_mesh_parts import export_glb, pull_apart, render_part_colors, split_into_parts  # noqa: E402
 
 PRIM_GROUP_NAMES: dict[int, str] = {
     1: "CNN_Box",
@@ -63,6 +63,7 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--out", required=True, type=str)
     p.add_argument("--render", default=None, type=str)
     p.add_argument("--render-parts", default=None, type=str)
+    p.add_argument("--export-glb", default=None, type=str)
     p.add_argument("--render-deformed", default=None, type=str)
     return p.parse_args(argv)
 
@@ -362,6 +363,9 @@ def main() -> None:
     out_blend.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
     print(f"[build_real_mesh_blend] Saved self-contained real-mesh .blend -> {out_blend}")
+
+    if args.export_glb:
+        export_glb(editable_objs, str(Path(args.export_glb).resolve()))
 
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_EEVEE"

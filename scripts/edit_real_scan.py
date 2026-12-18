@@ -94,8 +94,11 @@ def _predict_per_point_cnn_labels(
     unit_to_mm: float,
     checkpoint_path: Path,
     device: torch.device,
-) -> tuple[np.ndarray, np.ndarray, dict[str, int]]:
-    """Run our trained 3D Volumetric CNN and project primitive + part labels onto every real scan point."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Run our trained 3D Volumetric CNN and label every real scan point.
+
+    Returns (shape class, part number, the CNN's raw regions before the crease check).
+    """
     pts_mm = fg_pts_world * unit_to_mm
     canon_pts, canon_normals, xform, _ = canonicalize_point_cloud(
         pts_mm,
@@ -144,7 +147,7 @@ def _predict_per_point_cnn_labels(
         f"[edit_real_scan] CNN labeled {len(fg_pts_world)} real points into "
         f"{fg_part.max()} part(s) | prims={summary} | amodal_voxels={int((occ_prob >= 0.5).sum())}"
     )
-    return fg_prim, fg_part, summary
+    return fg_prim, fg_part, raw_clusters
 
 
 def main() -> None:
@@ -157,6 +160,8 @@ def main() -> None:
     parser.add_argument("--name", default=None, help="Output base name")
     parser.add_argument("--no-remove-table", action="store_true")
     parser.add_argument("--no-deform-preview", action="store_true")
+    parser.add_argument("--no-previews", action="store_true", help="Skip every preview picture (faster)")
+    parser.add_argument("--export-glb", action="store_true", help="Also save the parts as one .glb")
     args = parser.parse_args()
 
     name = args.name or args.scan.stem
@@ -177,7 +182,7 @@ def main() -> None:
     t_iso = time.perf_counter() - t0
 
     t1 = time.perf_counter()
-    fg_prim, fg_part, _ = _predict_per_point_cnn_labels(
+    fg_prim, fg_part, fg_region = _predict_per_point_cnn_labels(
         fg_pts, fg_normals, unit_to_mm, args.checkpoint, device
     )
     t_cnn = time.perf_counter() - t1
@@ -188,6 +193,7 @@ def main() -> None:
         fg_pts=fg_pts.astype(np.float32),
         fg_prim=fg_prim.astype(np.uint8),
         fg_part=fg_part.astype(np.uint8),
+        fg_region=fg_region.astype(np.uint8),
         fg_match_radius=np.float32(isolated.match_radius),
         table_plane=isolated.plane,
         table_cut_height=np.float32(isolated.cut_height),
@@ -195,7 +201,7 @@ def main() -> None:
 
     blend_out = out_dir / f"{name}_real_editable.blend"
     render_before = out_dir / f"{name}_real_before.png"
-    render_deformed = None if args.no_deform_preview else out_dir / f"{name}_real_deformed.png"
+    render_deformed = None if args.no_deform_preview or args.no_previews else out_dir / f"{name}_real_deformed.png"
 
     blender_exe = find_blender_binary()
     blender_script = ROOT / "blender_scripts" / "build_real_mesh_blend.py"
@@ -214,11 +220,12 @@ def main() -> None:
         str(labels_npz),
         "--out",
         str(blend_out),
-        "--render",
-        str(render_before),
-        "--render-parts",
-        str(out_dir / f"{name}_real_parts.png"),
     ]
+    if not args.no_previews:
+        cmd.extend(["--render", str(render_before)])
+        cmd.extend(["--render-parts", str(out_dir / f"{name}_real_parts.png")])
+    if args.export_glb:
+        cmd.extend(["--export-glb", str(out_dir / f"{name}_parts.glb")])
     if render_deformed is not None:
         cmd.extend(["--render-deformed", str(render_deformed)])
 
@@ -234,7 +241,8 @@ def main() -> None:
     print(proc.stdout.strip())
     print(f"\nDone! isolate={t_iso:.2f}s | cnn={t_cnn:.2f}s | blender={t_blend:.2f}s")
     print(f"Editable real-mesh .blend: {blend_out}")
-    print(f"Real object preview:       {render_before}")
+    if not args.no_previews:
+        print(f"Real object preview:       {render_before}")
     if render_deformed:
         print(f"Live deform proof preview: {render_deformed}")
 

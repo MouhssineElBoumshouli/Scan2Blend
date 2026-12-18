@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan2Blend</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/style.css">
+<script type="importmap">{"imports": {"three": "/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/main.js"></script>
+</head>
+<body>
+<header>
+  <button id="home" class="brand">Scan2Blend</button>
+  <span id="title"></span>
+  <button id="blender" class="primary" hidden>Open in Blender</button>
+</header>
+
+<p id="message" role="alert" hidden></p>
+
+<main id="start">
+  <h1>Turn a phone scan into an object you can edit</h1>
+  <label id="drop">
+    <input id="file" type="file" accept=".glb,.obj,.ply,.zip">
+    <strong>Drop a scan here</strong>
+    <span>or click to choose a file (.glb, .obj, .ply or .zip)</span>
+  </label>
+  <section id="recent" hidden>
+    <h2>Scans already done</h2>
+    <div id="results"></div>
+  </section>
+</main>
+
+<main id="viewer" hidden>
+  <nav id="tabs">
+    <button data-view="scan">1. Your scan</button>
+    <button data-view="cnn">2. What the CNN sees</button>
+    <button data-view="parts">3. Separate parts</button>
+  </nav>
+  <div id="stage">
+    <canvas id="canvas"></canvas>
+    <ol id="progress" hidden></ol>
+  </div>
+  <footer>
+    <p id="caption"></p>
+    <div id="cnn-controls" hidden>
+      <span id="legend"></span>
+      <button data-color="regions">Regions</button>
+      <button data-color="shapes">Shapes</button>
+    </div>
+    <label id="pull-control" hidden>Pull apart <input id="pull" type="range" min="0" max="1" step="0.01" value="0"></label>
+  </footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+"""Rules of the app: no server, no files, no GPU."""
+
+from __future__ import annotations
+
+import io
+import sys
+import unittest
+import zipfile
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from app.jobs import STEPS, BadScan, current_step, job_name, read_upload, viewer_points  # noqa: E402
+
+
+def _zip(*names: str) -> bytes:
+    buffer = io.BytesIO()
+    with zipfile.ZipFile(buffer, "w") as archive:
+        for name in names:
+            archive.writestr(name, b"glTF-data")
+    return buffer.getvalue()
+
+
+class AppJobTests(unittest.TestCase):
+    def test_name_is_folder_safe_and_unique(self) -> None:
+        self.assertEqual(job_name("..\\..\\My Mug!.glb", set()), "my-mug")
+        self.assertEqual(job_name("mug.glb", {"mug", "mug-2"}), "mug-3")
+        self.assertEqual(job_name("كوب.glb", set()), "scan")
+
+    def test_zip_from_phone_is_unpacked(self) -> None:
+        self.assertEqual(read_upload("obj 1.zip", _zip("18_12_2026.glb")), (".glb", b"glTF-data"))
+
+    def test_bad_uploads_are_explained(self) -> None:
+        cases = [
+            ("a.txt", b"x"),
+            ("a.glb", b"nope"),
+            ("a.zip", b"nope"),
+            ("a.zip", _zip()),
+            ("a.zip", _zip("a.glb", "b.glb")),
+        ]
+        for name, data in cases:
+            with self.subTest(name=name), self.assertRaises(BadScan):
+                read_upload(name, data)
+
+    def test_steps_follow_the_log(self) -> None:
+        log = ""
+        self.assertEqual(current_step(log), 0)
+        lines = ["[edit_real_scan] Object: 1", "[edit_real_scan] CNN labeled 9", "Done! isolate=1s"]
+        for step, line in enumerate(lines, start=1):
+            log += line + "\n"
+            self.assertEqual(current_step(log), step)
+        self.assertEqual(current_step(log), len(STEPS))
+
+    def test_points_are_thinned_and_turned_y_up(self) -> None:
+        n = 20_000
+        ones = np.ones(n, dtype=np.uint8)
+        points = np.tile([1.0, 2.0, 3.0], (n, 1))
+        result = viewer_points({"fg_pts": points, "fg_region": ones, "fg_prim": ones})
+        self.assertEqual(len(result["points"]), 3 * len(result["regions"]))
+        self.assertLess(len(result["regions"]), n)
+        self.assertEqual(result["points"][:3], [1.0, 3.0, -2.0])
+
+
+if __name__ == "__main__":
+    unittest.main()

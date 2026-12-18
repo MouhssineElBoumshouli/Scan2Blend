@@ -2,6 +2,16 @@
 
 Scan2Blend aims to turn a scan of an arbitrary object into an editable Blender 5.3 `.blend` project and a `.step` CAD model. The long-term goal is a CNN-driven pipeline with live slider controls for editing the reconstructed parts.
 
+## Use the app
+
+Double-click `Scan2Blend.bat`. It opens a page in your browser that runs only on this computer and needs no internet.
+
+1. Drop in a phone scan (`.glb`, `.obj`, `.ply`, or a `.zip` holding one).
+2. See what the CNN finds, then the separate parts.
+3. Click **Open in Blender** to edit each part.
+
+It needs the Setup below, Blender 5.3, and the trained model at `outputs/trained_checkpoints/voxel_3d/best.pt` (not stored in Git). Results are kept in `outputs/app/`; delete a folder there to remove a scan from the list.
+
 ## Setup
 
 Install native `sculta` and Blender 5.3, then create the Python environment and install project dependencies:

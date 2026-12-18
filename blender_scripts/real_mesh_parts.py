@@ -119,6 +119,12 @@ def pull_apart(parts: list[bpy.types.Object]) -> None:
         part.location += away.normalized() * max(body.dimensions) * 0.2
 
 
+def export_glb(objects: list[bpy.types.Object], path: str) -> None:
+    for obj in bpy.context.view_layer.objects:
+        obj.select_set(obj in objects)
+    bpy.ops.export_scene.gltf(filepath=path, export_format="GLB", use_selection=True)
+
+
 def render_part_colors(path: str) -> None:
     scene = bpy.context.scene
     engine = scene.render.engine
