@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT / "src"))
 from scan2blend.blender_compiler import find_blender_binary  # noqa: E402
 from scan2blend.canonicalize import canonicalize_point_cloud  # noqa: E402
 from scan2blend.feature_extract import voxelize_scan_input  # noqa: E402
+from scan2blend.isolate import isolate_object, whole_scan  # noqa: E402
 from scan2blend.models import VoxelAmodalUNet3D  # noqa: E402
 from scan2blend.reconstruct import (  # noqa: E402
     _bbox_containment,
@@ -44,7 +45,7 @@ from scan2blend.scan_simulator import CLASS_TO_PRIMITIVE, PRIMITIVE_TO_CLASS  # 
 
 def _load_mesh_points_blender_world(
     scan_path: Path,
-    num_samples: int = 40000,
+    num_samples: int = 400_000,
 ) -> tuple[np.ndarray, float]:
     """Load surface points in the EXACT world space Blender 5.3 imports (`Z-up`).
 
@@ -58,7 +59,7 @@ def _load_mesh_points_blender_world(
         mesh = loaded.to_geometry() if isinstance(loaded, trimesh.Scene) else loaded
         if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) == 0:
             raise ValueError(f"glTF file has no triangle faces: {scan_path}")
-        pts_raw, _ = trimesh.sample.sample_surface(mesh, num_samples)
+        pts_raw, _ = trimesh.sample.sample_surface(mesh, num_samples, seed=0)
         # Match Blender's glTF importer Y-up -> Z-up transform exactly!
         pts = np.stack([pts_raw[:, 0], -pts_raw[:, 2], pts_raw[:, 1]], axis=1).astype(np.float32)
     elif ext in {".obj", ".ply", ".stl"}:
@@ -79,90 +80,6 @@ def _load_mesh_points_blender_world(
     diag = float(np.linalg.norm(pts.max(axis=0) - pts.min(axis=0)))
     unit_to_mm = 1000.0 if (0.0 < diag < 10.0) else 1.0
     return pts, unit_to_mm
-
-
-def _isolate_foreground_and_table_plane(
-    pts_world: np.ndarray,
-    *,
-    remove_table: bool = True,
-) -> tuple[np.ndarray, np.ndarray, float, float]:
-    """Isolate foreground object from flat desk + background clusters in Blender world units.
-
-    Returns:
-        fg_pts: (M, 3) float32 foreground object points in Blender world units
-        table_plane: (4,) float32 `[a, b, c, d]` with unit normal `c > 0`
-        table_cut_height: float32 height margin above table plane
-        fg_match_radius: float32 vertex-matching radius for Blender bmesh filtering
-    """
-    ext = pts_world.max(axis=0) - pts_world.min(axis=0)
-    diag = float(np.linalg.norm(ext))
-    default_plane = np.array([0.0, 0.0, 1.0, -(float(pts_world[:, 2].min()) - diag)], dtype=np.float32)
-
-    if not remove_table or len(pts_world) < 300:
-        obj_diag = float(np.linalg.norm(ext))
-        return pts_world, default_plane, 0.0, max(obj_diag * 0.04, 0.01)
-
-    plane_thresh = max(diag * 0.012, 0.003)
-    pcd = o3d.geometry.PointCloud()
-    pcd.points = o3d.utility.Vector3dVector(pts_world.astype(np.float64))
-    plane_model, inliers = pcd.segment_plane(
-        distance_threshold=plane_thresh,
-        ransac_n=3,
-        num_iterations=500,
-    )
-
-    inlier_ratio = len(inliers) / max(len(pts_world), 1)
-    if inlier_ratio < 0.28:
-        return pts_world, default_plane, 0.0, max(diag * 0.04, 0.01)
-
-    a, b, c, d = plane_model
-    n = np.array([a, b, c], dtype=np.float64)
-    n_len = max(float(np.linalg.norm(n)), 1e-12)
-    n /= n_len
-    d /= n_len
-    if n[2] < 0.0:
-        n, d = -n, -d
-
-    if n[2] < 0.75:
-        return pts_world, default_plane, 0.0, max(diag * 0.04, 0.01)
-
-    # Keep slightly closer to the table (1.05x plane_thresh) so the very bottom of the glass is preserved!
-    cut_h = float(plane_thresh * 1.05)
-    above_mask = (pts_world @ n + d) > cut_h
-    pts_above = pts_world[above_mask]
-    if len(pts_above) < 120:
-        return pts_world, default_plane, 0.0, max(diag * 0.04, 0.01)
-
-    pcd_a = o3d.geometry.PointCloud()
-    pcd_a.points = o3d.utility.Vector3dVector(pts_above.astype(np.float64))
-    eps = max(diag * 0.022, 0.012)
-    labels = np.asarray(pcd_a.cluster_dbscan(eps=eps, min_points=25))
-
-    scan_xy_center = np.median(pts_world[:, :2], axis=0)
-    best_lbl = None
-    best_dist = 1e12
-    for lbl in np.unique(labels):
-        if lbl < 0:
-            continue
-        c_pts = pts_above[labels == lbl]
-        if len(c_pts) < max(120, int(0.05 * len(pts_above))):
-            continue
-        dist_center = float(np.linalg.norm(c_pts[:, :2].mean(axis=0) - scan_xy_center))
-        if dist_center < best_dist:
-            best_dist = dist_center
-            best_lbl = lbl
-
-    fg_pts = pts_above[labels == best_lbl] if best_lbl is not None else pts_above
-    fg_ext = fg_pts.max(axis=0) - fg_pts.min(axis=0)
-    fg_diag = float(np.linalg.norm(fg_ext))
-    match_radius = float(max(fg_diag * 0.095, 0.035))
-
-    table_plane = np.array([n[0], n[1], n[2], d], dtype=np.float32)
-    print(
-        f"[edit_real_scan] Isolated real object: {len(pts_world)} raw pts -> "
-        f"{len(pts_above)} above table -> {len(fg_pts)} object pts (match_r={match_radius:.4f})"
-    )
-    return fg_pts.astype(np.float32), table_plane, cut_h, match_radius
 
 
 def _predict_per_point_cnn_labels(
@@ -294,8 +211,12 @@ def main() -> None:
 
     t0 = time.perf_counter()
     pts_world, unit_to_mm = _load_mesh_points_blender_world(args.scan)
-    fg_pts, table_plane, cut_h, match_r = _isolate_foreground_and_table_plane(
-        pts_world, remove_table=not args.no_remove_table
+    isolated = whole_scan(pts_world) if args.no_remove_table else isolate_object(pts_world)
+    fg_pts = isolated.points
+    size_mm = np.ptp(fg_pts, axis=0) * unit_to_mm
+    print(
+        f"[edit_real_scan] Object: {size_mm[0]:.0f} x {size_mm[1]:.0f} x {size_mm[2]:.0f} mm, "
+        f"floor cut {isolated.cut_height * unit_to_mm:.1f} mm"
     )
     t_iso = time.perf_counter() - t0
 
@@ -311,9 +232,9 @@ def main() -> None:
         fg_pts=fg_pts.astype(np.float32),
         fg_prim=fg_prim.astype(np.uint8),
         fg_part=fg_part.astype(np.uint8),
-        fg_match_radius=np.float32(match_r),
-        table_plane=table_plane.astype(np.float32),
-        table_cut_height=np.float32(cut_h),
+        fg_match_radius=np.float32(isolated.match_radius),
+        table_plane=isolated.plane,
+        table_cut_height=np.float32(isolated.cut_height),
     )
 
     blend_out = out_dir / f"{name}_real_editable.blend"

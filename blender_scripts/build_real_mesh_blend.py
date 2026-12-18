@@ -14,9 +14,8 @@ this compiler operates directly on the user's real scanned mesh:
   1. Imports the original scan natively (preserving all UVs and 4K PBR textures).
   2. Deletes ONLY table and background vertices via `bmesh` + `KDTree`, keeping
      100% of the real object's exact curves, taper, and 4K texture.
-  3. Drops floating stray mesh islands, gently fills an open bottom boundary loop
-     if present (never capping the open top of a hollow cup/glass!), and centers
-     the object cleanly on the Blender floor at (0, 0, 0).
+  3. Cuts the object straight at floor level, closes the base (never the open top of
+     a cup), and centers it on the Blender floor at (0, 0, 0). See real_mesh_cleanup.py.
   4. Writes CNN-predicted primitive classes (`CNN_Cylinder`, `CNN_Box`, etc.) and
      part IDs (`CNN_Part_01`, ...) as Blender Vertex Groups, and splits distinct
      multi-part objects into separate textured Blender objects when K >= 2.
@@ -29,7 +28,6 @@ from __future__ import annotations
 
 import argparse
 import sys
-from collections import deque
 from pathlib import Path
 
 import bmesh
@@ -37,6 +35,10 @@ import bpy
 import numpy as np
 from mathutils import Vector
 from mathutils.kdtree import KDTree
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from real_mesh_cleanup import cut_out_object  # noqa: E402
 
 PRIM_GROUP_NAMES: dict[int, str] = {
     1: "CNN_Box",
@@ -129,146 +131,6 @@ def _import_scan_mesh(scan_path: Path) -> bpy.types.Object:
 
     main_obj.name = "Real_Scanned_Object"
     return main_obj
-
-
-def _filter_connected_islands(bm: bmesh.types.BMesh, min_fraction: float = 0.03) -> None:
-    """Drop tiny floating disconnected islands left after deleting the table."""
-    bm.verts.ensure_lookup_table()
-    visited = set()
-    components: list[list[bmesh.types.BMVert]] = []
-
-    for v in bm.verts:
-        if v.index in visited:
-            continue
-        comp: list[bmesh.types.BMVert] = []
-        q: deque[bmesh.types.BMVert] = deque([v])
-        visited.add(v.index)
-        while q:
-            cur = q.popleft()
-            comp.append(cur)
-            for e in cur.link_edges:
-                other = e.other_vert(cur)
-                if other.index not in visited:
-                    visited.add(other.index)
-                    q.append(other)
-        components.append(comp)
-
-    if len(components) <= 1:
-        return
-
-    total_v = sum(len(c) for c in components)
-    largest_len = max(len(c) for c in components)
-    min_keep = max(int(total_v * min_fraction), int(largest_len * 0.08))
-    to_delete = [v for c in components if len(c) < min_keep for v in c]
-    if to_delete:
-        bmesh.ops.delete(bm, geom=to_delete, context="VERTS")
-
-
-def _clean_table_and_recenter(
-    obj: bpy.types.Object,
-    fg_pts: np.ndarray,
-    fg_match_radius: float,
-    table_plane: np.ndarray,
-    table_cut_height: float,
-) -> tuple[KDTree, Vector]:
-    """Delete table/background verts via bmesh while keeping 100% of UVs & 4K textures."""
-    kd = KDTree(len(fg_pts))
-    for i, pt in enumerate(fg_pts):
-        kd.insert((float(pt[0]), float(pt[1]), float(pt[2])), i)
-    kd.balance()
-
-    a, b, c, d = [float(x) for x in table_plane]
-
-    bm = bmesh.new()
-    bm.from_mesh(obj.data)
-    bm.verts.ensure_lookup_table()
-
-    verts_to_delete = []
-    for v in bm.verts:
-        _, _, dist = kd.find(v.co)
-        plane_h = a * v.co.x + b * v.co.y + c * v.co.z + d
-        if dist > fg_match_radius or plane_h <= table_cut_height:
-            verts_to_delete.append(v)
-
-    before_v = len(bm.verts)
-    if verts_to_delete and len(verts_to_delete) < before_v - 30:
-        bmesh.ops.delete(bm, geom=verts_to_delete, context="VERTS")
-
-    # Note: Polycam/glTF meshes split vertices along UV atlas seams into many valid charts!
-    # Only drop microscopic dust specks (<8 verts), NEVER valid UV chart islands.
-    bm.verts.ensure_lookup_table()
-    visited = set()
-    dust_verts = []
-    for v in bm.verts:
-        if v.index in visited:
-            continue
-        comp = []
-        q = deque([v])
-        visited.add(v.index)
-        while q:
-            cur = q.popleft()
-            comp.append(cur)
-            for e in cur.link_edges:
-                ot = e.other_vert(cur)
-                if ot.index not in visited:
-                    visited.add(ot.index)
-                    q.append(ot)
-        if len(comp) < 8:
-            dust_verts.extend(comp)
-    if dust_verts:
-        bmesh.ops.delete(bm, geom=dust_verts, context="VERTS")
-    bm.verts.ensure_lookup_table()
-    if len(bm.verts) < 20:
-        bm.free()
-        raise RuntimeError("Table filtering removed almost all vertices; check scan alignment.")
-
-    # Compute clean recenter shift: mesh local origin at true 3D center, while
-    # obj.location.z = height/2 places the bottom cleanly on the Z=0 floor!
-    # Centered local origin makes Edit_Taper, Edit_Stretch, and Edit_Twist deform symmetrically.
-    xs = [v.co.x for v in bm.verts]
-    ys = [v.co.y for v in bm.verts]
-    zs = [v.co.z for v in bm.verts]
-    obj_height = max(max(zs) - min(zs), 1e-4)
-    shift = Vector((0.5 * (min(xs) + max(xs)), 0.5 * (min(ys) + max(ys)), 0.5 * (min(zs) + max(zs))))
-
-    for v in bm.verts:
-        v.co -= shift
-
-    # Gently fill open bottom boundary edges ONLY (never touch the open top rim of a cup/glass!)
-    bottom_z_thresh = -0.5 * obj_height + obj_height * 0.10
-    bottom_edges = [
-        e
-        for e in bm.edges
-        if e.is_boundary
-        and e.verts[0].co.z < bottom_z_thresh
-        and e.verts[1].co.z < bottom_z_thresh
-    ]
-    if len(bottom_edges) >= 3:
-        try:
-            bmesh.ops.holes_fill(bm, edges=bottom_edges, sides=0)
-        except Exception:
-            pass
-
-    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    bm.normal_update()
-    bm.to_mesh(obj.data)
-    bm.free()
-    obj.data.update()
-    obj.location = Vector((0.0, 0.0, 0.5 * obj_height))
-
-    for poly in obj.data.polygons:
-        poly.use_smooth = True
-    # Polycam glTF sets use_backface_culling=True which hides flipped photogrammetry faces!
-    for mat in obj.data.materials:
-        if mat is not None:
-            mat.use_backface_culling = False
-
-    print(
-        f"[build_real_mesh_blend] Preserved real mesh: {before_v} raw verts -> "
-        f"{len(obj.data.vertices)} object verts, {len(obj.data.polygons)} faces, "
-        f"{len(obj.data.materials)} material(s)"
-    )
-    return kd, shift
 
 
 def _assign_cnn_vertex_groups(
@@ -435,7 +297,8 @@ def _setup_studio_and_viewport(objs: list[bpy.types.Object], studio_col: bpy.typ
     cam_data.lens = 50.0
     cam_obj = bpy.data.objects.new("Studio_Camera", cam_data)
     studio_col.objects.link(cam_obj)
-    cam_pos = center + Vector((radius * 2.1, -radius * 2.3, radius * 1.45))
+    # 4.6 radii fits the whole bounding sphere in the 4:3 frame, with room for the stretch preview.
+    cam_pos = center + Vector((2.1, -2.3, 1.45)).normalized() * radius * 4.6
     cam_obj.location = cam_pos
     cam_obj.rotation_euler = (center - cam_pos).to_track_quat("-Z", "Y").to_euler()
     bpy.context.scene.camera = cam_obj
@@ -499,7 +362,7 @@ def main() -> None:
     main_obj = _import_scan_mesh(scan_path)
     _link_only(main_obj, obj_col)
 
-    kd, shift = _clean_table_and_recenter(
+    kd, shift = cut_out_object(
         main_obj, fg_pts, fg_match_radius, table_plane, table_cut_height
     )
     valid_parts = _assign_cnn_vertex_groups(main_obj, kd, shift, fg_prim, fg_part)
