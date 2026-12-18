@@ -37,7 +37,19 @@ def _cutter_expr(cutter: CutterSpec) -> str:
     return f"{base} | {xform}" if xform else base
 
 
-def _part_expr(part: PartSpec, cutters: list[CutterSpec]) -> str:
+def _resolve_mesh_path(mesh_path: str, base_dir: str | Path | None = None) -> str:
+    p = Path(mesh_path)
+    if not p.is_absolute() and base_dir is not None:
+        p = (Path(base_dir) / p).resolve()
+    return str(p).replace("\\", "/")
+
+
+def _part_expr(
+    part: PartSpec,
+    cutters: list[CutterSpec],
+    *,
+    base_dir: str | Path | None = None,
+) -> str:
     p = part.params
     ops: list[str] = []
 
@@ -76,7 +88,7 @@ def _part_expr(part: PartSpec, cutters: list[CutterSpec]) -> str:
 
     elif part.primitive == "freeform":
         if part.mesh_path:
-            escaped = part.mesh_path.replace("\\", "/")
+            escaped = _resolve_mesh_path(part.mesh_path, base_dir)
             ops.append(f'load("{escaped}") | remesh(voxel_size=0.0)')
         else:
             ops.append(f"cyl({_fmt(p['radius'])}, {_fmt(p['height'])}, segs=28)")
@@ -109,7 +121,11 @@ def _part_expr(part: PartSpec, cutters: list[CutterSpec]) -> str:
     return "\n  | ".join(ops)
 
 
-def compile_to_sculta_pipe(spec: AssemblySpec) -> str:
+def compile_to_sculta_pipe(
+    spec: AssemblySpec,
+    *,
+    base_dir: str | Path | None = None,
+) -> str:
     """Emit a deterministic, strictly watertight Sculta-Pipe script from AssemblySpec."""
     lines: list[str] = [
         f"# Auto-compiled from AssemblySpec '{spec.name}' (schema v{spec.schema_version})",
@@ -130,7 +146,7 @@ def compile_to_sculta_pipe(spec: AssemblySpec) -> str:
     lines.append("# Independently named solid parts")
     for part in spec.parts:
         part_cutters = cutters_by_target.get(part.id, [])
-        lines.append(f"{part.id} = {_part_expr(part, part_cutters)}")
+        lines.append(f"{part.id} = {_part_expr(part, part_cutters, base_dir=base_dir)}")
         lines.append("")
 
     return "\n".join(lines)
@@ -151,14 +167,16 @@ def export_world_part_meshes(
     parts_dir: str | Path,
     *,
     strict: bool = True,
+    base_dir: str | Path | None = None,
 ) -> dict[str, Path]:
     """Export each part in WORLD coordinates (mm) with its Boolean cutters applied.
 
     Used by Phase 2's Virtual Bad Scanner and ground-truth raycaster/voxelizer so
     every ray hit and occupied voxel maps cleanly to its exact part instance ID.
     """
-    out = Path(parts_dir)
+    out = Path(parts_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
+    mesh_base = Path(base_dir).resolve() if base_dir is not None else out.parent
 
     cutters_by_target: dict[str, list[CutterSpec]] = {}
     for c in spec.cutters:
@@ -173,7 +191,7 @@ def export_world_part_meshes(
             parts=[part],
             cutters=part_cutters,
         )
-        script = compile_to_sculta_pipe(single_spec)
+        script = compile_to_sculta_pipe(single_spec, base_dir=mesh_base)
         part_stl = out / f"{part.id}.stl"
         res = run_sculta_eval(
             script,
@@ -181,6 +199,7 @@ def export_world_part_meshes(
             scene=False,
             strict=strict,
             unit=spec.units,
+            cwd=mesh_base,
         )
         if res.returncode != 0:
             raise RuntimeError(
@@ -204,7 +223,7 @@ def build_sculta_artifacts(
     out = Path(out_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
 
-    script = compile_to_sculta_pipe(spec)
+    script = compile_to_sculta_pipe(spec, base_dir=out)
     script_path = out / f"{spec.name}.sculta"
     script_path.write_text(script, encoding="utf-8")
 
@@ -242,6 +261,12 @@ def build_sculta_artifacts(
         if not should_export:
             continue
         parts_dir.mkdir(parents=True, exist_ok=True)
+        part_obj = parts_dir / f"{part.id}.obj"
+        if part.mesh_path:
+            resolved_src = Path(_resolve_mesh_path(part.mesh_path, out)).resolve()
+            if resolved_src == part_obj.resolve() and part_obj.is_file():
+                part_mesh_paths[part.id] = part_obj
+                continue
         # Export the part in its local frame (origin-centered) so Blender can place & deform it cleanly!
         local_part = part.model_copy(
             update={"transform": part.transform.model_copy(update={"center_mm": (0.0, 0.0, 0.0), "rotation_deg": (0.0, 0.0, 0.0)})}
@@ -252,14 +277,14 @@ def build_sculta_artifacts(
             parts=[local_part],
             cutters=[],
         )
-        part_script = compile_to_sculta_pipe(local_spec)
-        part_obj = parts_dir / f"{part.id}.obj"
+        part_script = compile_to_sculta_pipe(local_spec, base_dir=out)
         part_res = run_sculta_eval(
             part_script,
             out_paths=[part_obj],
             scene=False,
             strict=strict,
             unit=spec.units,
+            cwd=out,
         )
         if part_res.returncode != 0:
             raise RuntimeError(

@@ -180,6 +180,147 @@ def _fit_box(
     )
 
 
+def _axis_to_frame_and_euler(axis: np.ndarray) -> tuple[np.ndarray, tuple[float, float, float]]:
+    """Convert a 3D cylinder axis unit vector into a local->world frame `R` and extrinsic XYZ Euler degrees.
+
+    `R` satisfies `R @ [0, 0, 1] == u` (canonicalized upper-hemisphere axis) and matches
+    both Blender's `Euler((rx, ry, rz), "XYZ")` and `Rotation.from_euler("xyz", ...)`.
+    """
+    u = np.asarray(axis, dtype=np.float64)
+    norm = float(np.linalg.norm(u))
+    if norm < 1e-9:
+        u = np.array([0.0, 0.0, 1.0], dtype=np.float64)
+    else:
+        u = u / norm
+
+    # Canonicalize sign (cylinder is symmetric under u -> -u): prefer +Z, then +X, then +Y
+    if u[2] < -1e-6 or (
+        abs(u[2]) <= 1e-6 and (u[0] < -1e-6 or (abs(u[0]) <= 1e-6 and u[1] < 0.0))
+    ):
+        u = -u
+
+    # Snap tiny numerical jitter near exact +Z to clean vertical (0, 0, 0)
+    if u[2] >= 0.9995:
+        return np.eye(3, dtype=np.float64), (0.0, 0.0, 0.0)
+
+    ry_rad = math.acos(float(np.clip(u[2], -1.0, 1.0)))
+    xy_norm = math.hypot(float(u[0]), float(u[1]))
+    rz_rad = math.atan2(float(u[1]), float(u[0])) if xy_norm > 1e-7 else 0.0
+
+    cy, sy = math.cos(ry_rad), math.sin(ry_rad)
+    cz, sz = math.cos(rz_rad), math.sin(rz_rad)
+    # Extrinsic XYZ with rx=0: R = Rz(rz) @ Ry(ry)
+    R = np.array(
+        [
+            [cy * cz, -sz, sy * cz],
+            [cy * sz, cz, sy * sz],
+            [-sy, 0.0, cy],
+        ],
+        dtype=np.float64,
+    )
+    rot_deg = (0.0, round(math.degrees(ry_rad), 2), round(math.degrees(rz_rad), 2))
+    return R, rot_deg
+
+
+def _cylinder_axis_score(centered: np.ndarray, axis: np.ndarray, n_bins: int = 16) -> float:
+    """Score how tightly a cylinder along `axis` fits `centered` (lower is better).
+
+    Combines angular silhouette circularity with enclosing cylinder volume tightness,
+    which has a unique minimum at the true axis across elongated, flat, and isotropic
+    (`H ~= sqrt(3) * R`) cylinders.
+    """
+    R, _ = _axis_to_frame_and_euler(axis)
+    local = centered @ R
+    xy = local[:, :2]
+    xy = xy - 0.5 * (xy.min(axis=0) + xy.max(axis=0))
+    r = np.linalg.norm(xy, axis=1)
+    r_outer = float(np.percentile(r, 98))
+    if r_outer < 1e-6:
+        return 1e6
+
+    angles = np.arctan2(xy[:, 1], xy[:, 0])
+    bin_ids = np.floor((angles + math.pi) / (2.0 * math.pi) * n_bins).astype(np.int32) % n_bins
+    r_bins: list[float] = []
+    for k in range(n_bins):
+        sel = bin_ids == k
+        if np.any(sel):
+            r_bins.append(float(np.percentile(r[sel], 99)))
+    if len(r_bins) < 4:
+        return 1e6
+
+    arr = np.asarray(r_bins, dtype=np.float64)
+    cv = float(np.std(arr) / max(float(np.mean(arr)), 1e-6))
+    empty_penalty = 0.25 * (n_bins - len(r_bins)) / float(n_bins)
+
+    h = local[:, 2]
+    h_span = max(float(np.percentile(h, 99) - np.percentile(h, 1)), 1e-6)
+    rms_r = max(math.sqrt(float(np.mean(np.sum(centered**2, axis=1)))), 1e-6)
+    vol_ratio = (r_outer * r_outer * h_span) / (rms_r**3)
+    return cv + empty_penalty + 0.35 * math.log(max(vol_ratio, 1e-9))
+
+
+def _estimate_cylinder_axis(centered: np.ndarray) -> np.ndarray:
+    """Estimate a cylinder's 3D symmetry axis without restricting it to world X/Y/Z."""
+    if len(centered) < 6:
+        return np.array([0.0, 0.0, 1.0], dtype=np.float64)
+
+    cov = (centered.T @ centered) / float(len(centered))
+    evals, evecs = np.linalg.eigh(cov)  # ascending: evals[0] <= evals[1] <= evals[2]
+
+    candidates: list[np.ndarray] = [
+        evecs[:, 0],
+        evecs[:, 1],
+        evecs[:, 2],
+        np.array([0.0, 0.0, 1.0], dtype=np.float64),
+    ]
+
+    # When inertia is near-isotropic (e.g. H ~= sqrt(3)*R), PCA eigenvectors can rotate
+    # away from the true axis; probe a compact hemisphere grid and refine locally.
+    has_clear_elongated = evals[2] > 1.35 * max(evals[1], 1e-9) and evals[1] < 1.25 * max(evals[0], 1e-9)
+    has_clear_flat = evals[1] > 1.35 * max(evals[0], 1e-9) and evals[2] < 1.25 * max(evals[1], 1e-9)
+    near_isotropic = not (has_clear_elongated or has_clear_flat)
+
+    if near_isotropic:
+        for az_deg in range(0, 180, 15):
+            az = math.radians(az_deg)
+            candidates.append(np.array([math.cos(az), math.sin(az), 0.0], dtype=np.float64))
+        for polar_deg in (30, 60):
+            sp, cp = math.sin(math.radians(polar_deg)), math.cos(math.radians(polar_deg))
+            for az_deg in range(0, 360, 45):
+                az = math.radians(az_deg)
+                candidates.append(np.array([sp * math.cos(az), sp * math.sin(az), cp], dtype=np.float64))
+
+    best_axis = candidates[0]
+    best_score = _cylinder_axis_score(centered, best_axis)
+    for cand in candidates[1:]:
+        score = _cylinder_axis_score(centered, cand)
+        if score < best_score:
+            best_score = score
+            best_axis = cand
+
+    if near_isotropic:
+        # Multi-scale local angular refinement around the winning coarse direction
+        _, (_, ry_deg, rz_deg) = _axis_to_frame_and_euler(best_axis)
+        for step_deg in (8.0, 3.0, 1.0):
+            for d_ry in (-step_deg, 0.0, step_deg):
+                for d_rz in (-step_deg, 0.0, step_deg):
+                    if d_ry == 0.0 and d_rz == 0.0:
+                        continue
+                    ry_try = math.radians(max(0.0, min(90.0, ry_deg + d_ry)))
+                    rz_try = math.radians(rz_deg + d_rz)
+                    cand = np.array(
+                        [math.sin(ry_try) * math.cos(rz_try), math.sin(ry_try) * math.sin(rz_try), math.cos(ry_try)],
+                        dtype=np.float64,
+                    )
+                    score = _cylinder_axis_score(centered, cand)
+                    if score < best_score:
+                        best_score = score
+                        best_axis = cand
+            _, (_, ry_deg, rz_deg) = _axis_to_frame_and_euler(best_axis)
+
+    return best_axis
+
+
 def _fit_cylinder(
     pts_mm: np.ndarray,
     part_id: str,
@@ -188,28 +329,19 @@ def _fit_cylinder(
 ) -> PartSpec:
     center = pts_mm.mean(axis=0)
     centered = pts_mm - center
-    # Decide whether cylinder axis is vertical (Z) or horizontal (X/Y)
-    ext = np.percentile(centered, 98, axis=0) - np.percentile(centered, 2, axis=0)
-    axis_idx = int(np.argmax(ext)) if ext.max() > 1.35 * np.median(ext) else 2
 
-    if axis_idx == 0:
-        rot_deg = (0.0, 90.0, 0.0)
-        h_coords = centered[:, 0]
-        r_coords = centered[:, [1, 2]]
-    elif axis_idx == 1:
-        rot_deg = (90.0, 0.0, 0.0)
-        h_coords = centered[:, 1]
-        r_coords = centered[:, [0, 2]]
-    else:
-        rot_deg = (0.0, 0.0, 0.0)
-        h_coords = centered[:, 2]
-        r_coords = centered[:, [0, 1]]
+    # Estimate cylinder axis in full 3D and fit in its local frame
+    axis = _estimate_cylinder_axis(centered)
+    R, rot_deg = _axis_to_frame_and_euler(axis)
+    local = centered @ R
+    r_coords = local[:, :2]
+    h_coords = local[:, 2]
 
     # Refine circle center & radius with bounded nonlinear least squares on outer shell points
     radii_init = np.linalg.norm(r_coords, axis=1)
     outer_mask = radii_init >= np.percentile(radii_init, 65)
     outer_xy = r_coords[outer_mask] if np.sum(outer_mask) >= 12 else r_coords
-    r0 = float(np.percentile(radii_init, 95))
+    r0 = max(float(np.percentile(radii_init, 95)), 4.0)
 
     def _res(params: np.ndarray) -> np.ndarray:
         cx, cy, rad = params
@@ -217,31 +349,28 @@ def _fit_cylinder(
 
     fit = least_squares(
         _res,
-        x0=np.array([0.0, 0.0, max(r0, 4.0)]),
+        x0=np.array([0.0, 0.0, r0]),
         bounds=([-r0 * 0.3, -r0 * 0.3, 3.0], [r0 * 0.3, r0 * 0.3, r0 * 1.5]),
         max_nfev=40,
     )
     radius = max(4.0, float(fit.x[2]))
-    height = max(6.0, float(np.percentile(h_coords, 98) - np.percentile(h_coords, 2)))
-    h_mid = 0.5 * float(np.percentile(h_coords, 98) + np.percentile(h_coords, 2))
+    h_lo, h_hi = float(np.percentile(h_coords, 2)), float(np.percentile(h_coords, 98))
+    height = max(6.0, h_hi - h_lo)
+    h_mid = 0.5 * (h_lo + h_hi)
 
-    offset = np.zeros(3)
-    if axis_idx == 0:
-        offset = np.array([h_mid, fit.x[0], fit.x[1]])
-    elif axis_idx == 1:
-        offset = np.array([fit.x[0], h_mid, fit.x[1]])
-    else:
-        offset = np.array([fit.x[0], fit.x[1], h_mid])
-    world_center = center + offset
+    local_offset = np.array([float(fit.x[0]), float(fit.x[1]), h_mid], dtype=np.float64)
+    world_center = center + local_offset @ R.T
 
     shell_t = 0.0
-    if axis_idx == 2:
+    if abs(float(R[2, 2])) >= 0.94:
         raw_local = None
         if raw_pts_mm is not None and len(raw_pts_mm) > 0:
-            rl = raw_pts_mm - world_center
+            rl = (raw_pts_mm - world_center) @ R
             in_cyl = (np.linalg.norm(rl[:, :2], axis=1) <= radius * 1.25) & (np.abs(rl[:, 2]) <= height * 0.6)
             raw_local = rl[in_cyl]
-        shell_t = _detect_hollow_open_top(centered - offset, radius * 2.0, radius * 2.0, height, raw_local)
+        shell_t = _detect_hollow_open_top(
+            local - local_offset, radius * 2.0, radius * 2.0, height, raw_local
+        )
 
     return PartSpec(
         id=part_id,

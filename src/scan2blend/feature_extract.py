@@ -202,6 +202,58 @@ def extract_cnn_inputs(
     )
 
 
+def _assign_voxel_part_ids(
+    part_contained: np.ndarray,
+    part_surface_distances: np.ndarray | None = None,
+    nearest_surface_ids: np.ndarray | None = None,
+) -> np.ndarray:
+    """Assign each occupied voxel to a 0-based part index using per-part containment.
+
+    Args:
+        part_contained: Boolean array of shape `(num_parts, M)` where `(p, i)` is True
+            iff occupied voxel `i` lies strictly inside part `p`.
+        part_surface_distances: Optional float array of shape `(num_parts, M)` giving
+            unsigned distance to part `p`'s boundary for overlap resolution (larger
+            distance = deeper inside that part).
+        nearest_surface_ids: Optional int array of shape `(M,)` with nearest-surface
+            part indices reserved for surface-padding voxels outside all part interiors.
+    """
+    num_parts, n_occ = part_contained.shape
+    if n_occ == 0:
+        return np.zeros(0, dtype=np.int32)
+
+    contain_count = part_contained.sum(axis=0)
+    g_occ = np.zeros(n_occ, dtype=np.int32)
+
+    # 1. Voxels strictly inside one part -> unambiguously owned by that part
+    single_mask = contain_count == 1
+    if np.any(single_mask):
+        g_occ[single_mask] = np.argmax(part_contained[:, single_mask], axis=0).astype(np.int32)
+
+    # 2. Overlap voxels inside >= 2 parts -> deepest interior among containing parts
+    multi_mask = contain_count > 1
+    if np.any(multi_mask):
+        if part_surface_distances is not None:
+            masked_depth = np.where(
+                part_contained[:, multi_mask],
+                part_surface_distances[:, multi_mask],
+                -np.inf,
+            )
+            g_occ[multi_mask] = np.argmax(masked_depth, axis=0).astype(np.int32)
+        else:
+            g_occ[multi_mask] = np.argmax(part_contained[:, multi_mask], axis=0).astype(np.int32)
+
+    # 3. Surface-padding voxels outside all part interiors -> nearest part surface
+    pad_mask = contain_count == 0
+    if np.any(pad_mask):
+        if nearest_surface_ids is not None:
+            g_occ[pad_mask] = np.clip(nearest_surface_ids[pad_mask], 0, num_parts - 1).astype(np.int32)
+        elif part_surface_distances is not None:
+            g_occ[pad_mask] = np.argmin(part_surface_distances[:, pad_mask], axis=0).astype(np.int32)
+
+    return g_occ
+
+
 def extract_ground_truth_targets(
     spec: AssemblySpec,
     world_part_paths: dict[str, Path],
@@ -220,6 +272,7 @@ def extract_ground_truth_targets(
     part_prim_ids = [PRIMITIVE_TO_CLASS[p.primitive] for p in spec.parts]
 
     scene = o3d.t.geometry.RaycastingScene()
+    part_scenes: list[o3d.t.geometry.RaycastingScene] = []
     for part in spec.parts:
         mesh = o3d.io.read_triangle_mesh(str(world_part_paths[part.id]))
         verts_world = np.asarray(mesh.vertices, dtype=np.float64)
@@ -227,7 +280,11 @@ def extract_ground_truth_targets(
         verts_pert = verts_world @ R_pert.T
         verts_canon = canon_transform.apply_points(verts_pert)
         mesh.vertices = o3d.utility.Vector3dVector(verts_canon)
-        scene.add_triangles(o3d.t.geometry.TriangleMesh.from_legacy(mesh))
+        t_mesh = o3d.t.geometry.TriangleMesh.from_legacy(mesh)
+        scene.add_triangles(t_mesh)
+        p_scene = o3d.t.geometry.RaycastingScene()
+        p_scene.add_triangles(t_mesh)
+        part_scenes.append(p_scene)
 
     def _canon_to_orig_world(pts_canon: np.ndarray) -> np.ndarray:
         pts_pert = canon_transform.inverse_points(pts_canon)
@@ -281,24 +338,54 @@ def extract_ground_truth_targets(
     query_pts = np.stack([gx, gy, gz], axis=-1).reshape(-1, 3)
     query_tensor = o3d.core.Tensor(query_pts, dtype=o3d.core.Dtype.Float32)
 
-    occ_flat = scene.compute_occupancy(query_tensor).numpy().astype(np.uint8)
+    num_parts = len(spec.parts)
+    part_occ = np.zeros((num_parts, len(query_pts)), dtype=bool)
+    for p_idx, p_scene in enumerate(part_scenes):
+        part_occ[p_idx] = p_scene.compute_occupancy(query_tensor).numpy() > 0.5
+
+    inside_any = np.any(part_occ, axis=0) if num_parts > 0 else np.zeros(len(query_pts), dtype=bool)
     # Also mark surface-touching voxels within 0.65 voxel width (handles thin hollow shells cleanly!)
     dist_flat = scene.compute_distance(query_tensor).numpy()
     voxel_width = 1.0 / grid_size
-    occ_flat = ((occ_flat > 0) | (dist_flat <= voxel_width * 0.65)).astype(np.uint8)
+    occ_flat = (inside_any | (dist_flat <= voxel_width * 0.65)).astype(np.uint8)
 
     vox_occ = occ_flat.reshape(grid_size, grid_size, grid_size)
     vox_prim = np.zeros((grid_size, grid_size, grid_size), dtype=np.uint8)
     vox_part = np.zeros((grid_size, grid_size, grid_size), dtype=np.uint8)
 
     occ_indices = np.nonzero(occ_flat > 0)[0]
-    if len(occ_indices) > 0:
+    if len(occ_indices) > 0 and num_parts > 0:
         occ_pts_canon = query_pts[occ_indices]
-        closest = scene.compute_closest_points(
-            o3d.core.Tensor(occ_pts_canon, dtype=o3d.core.Dtype.Float32)
+        occ_part_contained = part_occ[:, occ_indices]
+        contain_count = occ_part_contained.sum(axis=0)
+
+        # Resolve overlapping interiors explicitly using per-part interior depth
+        part_surface_distances: np.ndarray | None = None
+        multi_indices = np.nonzero(contain_count > 1)[0]
+        if len(multi_indices) > 0:
+            part_surface_distances = np.full((num_parts, len(occ_indices)), -np.inf, dtype=np.float32)
+            for p_idx, p_scene in enumerate(part_scenes):
+                in_p = occ_part_contained[p_idx, multi_indices]
+                if np.any(in_p):
+                    sub_idx = multi_indices[in_p]
+                    pts_t = o3d.core.Tensor(occ_pts_canon[sub_idx], dtype=o3d.core.Dtype.Float32)
+                    part_surface_distances[p_idx, sub_idx] = p_scene.compute_distance(pts_t).numpy()
+
+        # Reserve nearest-surface assignment for surface-padding voxels outside all parts
+        nearest_surface_ids: np.ndarray | None = None
+        pad_indices = np.nonzero(contain_count == 0)[0]
+        if len(pad_indices) > 0:
+            nearest_surface_ids = np.zeros(len(occ_indices), dtype=np.int32)
+            closest = scene.compute_closest_points(
+                o3d.core.Tensor(occ_pts_canon[pad_indices], dtype=o3d.core.Dtype.Float32)
+            )
+            nearest_surface_ids[pad_indices] = closest["geometry_ids"].numpy().astype(np.int32)
+
+        g_occ = _assign_voxel_part_ids(
+            occ_part_contained,
+            part_surface_distances,
+            nearest_surface_ids,
         )
-        g_occ = closest["geometry_ids"].numpy().astype(np.int32)
-        g_occ = np.clip(g_occ, 0, len(spec.parts) - 1)
         prim_occ = np.array([part_prim_ids[g] for g in g_occ], dtype=np.uint8)
 
         if spec.cutters:
