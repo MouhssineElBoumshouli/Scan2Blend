@@ -26,6 +26,7 @@ import numpy as np
 import open3d as o3d
 import torch
 import trimesh
+from scipy.spatial import cKDTree
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -34,24 +35,23 @@ from scan2blend.blender_compiler import find_blender_binary  # noqa: E402
 from scan2blend.canonicalize import canonicalize_point_cloud  # noqa: E402
 from scan2blend.feature_extract import voxelize_scan_input  # noqa: E402
 from scan2blend.isolate import isolate_object, whole_scan  # noqa: E402
+from scan2blend.part_split import split_parts  # noqa: E402
 from scan2blend.models import VoxelAmodalUNet3D  # noqa: E402
 from scan2blend.reconstruct import (  # noqa: E402
-    _bbox_containment,
     _cluster_embeddings_meanshift_lite,
-    _majority_primitive,
 )
-from scan2blend.scan_simulator import CLASS_TO_PRIMITIVE, PRIMITIVE_TO_CLASS  # noqa: E402
+from scan2blend.scan_simulator import CLASS_TO_PRIMITIVE  # noqa: E402
 
 
 def _load_mesh_points_blender_world(
     scan_path: Path,
     num_samples: int = 400_000,
-) -> tuple[np.ndarray, float]:
+) -> tuple[np.ndarray, np.ndarray, float]:
     """Load surface points in the EXACT world space Blender 5.3 imports (`Z-up`).
 
     Note: `bpy.ops.import_scene.gltf` automatically converts glTF Y-up -> Blender Z-up
     via `(x, y, z) -> (x, -z, y)` and keeps native meters!
-    Returns `(pts_blender_world, unit_to_mm_scale)`.
+    Returns `(points, outward normals, unit_to_mm_scale)`.
     """
     ext = scan_path.suffix.lower()
     if ext in {".glb", ".gltf"}:
@@ -59,19 +59,25 @@ def _load_mesh_points_blender_world(
         mesh = loaded.to_geometry() if isinstance(loaded, trimesh.Scene) else loaded
         if not isinstance(mesh, trimesh.Trimesh) or len(mesh.faces) == 0:
             raise ValueError(f"glTF file has no triangle faces: {scan_path}")
-        pts_raw, _ = trimesh.sample.sample_surface(mesh, num_samples, seed=0)
+        pts_raw, faces = trimesh.sample.sample_surface(mesh, num_samples, seed=0)
         # Match Blender's glTF importer Y-up -> Z-up transform exactly!
         pts = np.stack([pts_raw[:, 0], -pts_raw[:, 2], pts_raw[:, 1]], axis=1).astype(np.float32)
+        n = mesh.face_normals[faces]
+        normals = np.stack([n[:, 0], -n[:, 2], n[:, 1]], axis=1)
     elif ext in {".obj", ".ply", ".stl"}:
         mesh = o3d.io.read_triangle_mesh(str(scan_path))
         if mesh.has_triangles():
-            pts = np.asarray(
-                mesh.sample_points_uniformly(number_of_points=num_samples).points,
-                dtype=np.float32,
-            )
+            mesh.compute_triangle_normals()
+            cloud = mesh.sample_points_uniformly(number_of_points=num_samples, use_triangle_normal=True)
+            pts = np.asarray(cloud.points, dtype=np.float32)
+            normals = np.asarray(cloud.normals)
         elif ext == ".ply":
             cloud = o3d.io.read_point_cloud(str(scan_path))
             pts = np.asarray(cloud.points, dtype=np.float32)
+            if not cloud.has_normals():
+                cloud.estimate_normals()
+                cloud.orient_normals_consistent_tangent_plane(20)
+            normals = np.asarray(cloud.normals)
         else:
             raise ValueError(f"Unsupported empty mesh: {scan_path}")
     else:
@@ -79,11 +85,12 @@ def _load_mesh_points_blender_world(
 
     diag = float(np.linalg.norm(pts.max(axis=0) - pts.min(axis=0)))
     unit_to_mm = 1000.0 if (0.0 < diag < 10.0) else 1.0
-    return pts, unit_to_mm
+    return pts, normals, unit_to_mm
 
 
 def _predict_per_point_cnn_labels(
     fg_pts_world: np.ndarray,
+    fg_normals: np.ndarray,
     unit_to_mm: float,
     checkpoint_path: Path,
     device: torch.device,
@@ -129,65 +136,13 @@ def _predict_per_point_cnn_labels(
         min_cluster_size=adaptive_min,
     )
 
-    groups: list[np.ndarray] = []
-    for cid in np.unique(raw_clusters):
-        sel = np.nonzero(raw_clusters == cid)[0]
-        if len(sel) >= adaptive_min:
-            groups.append(sel)
-    if not groups:
-        groups = [np.arange(len(fg_pts_world))]
-
-    # Merge overlapping clusters (or coaxial cylinders) so 1 unified cup/glass stays 1 intact part
-    merged = True
-    while merged and len(groups) > 1:
-        merged = False
-        for i in range(len(groups)):
-            pi = _majority_primitive(fg_prim[groups[i]])
-            pts_i = pts_mm[groups[i]]
-            for j in range(i + 1, len(groups)):
-                pj = _majority_primitive(fg_prim[groups[j]])
-                pts_j = pts_mm[groups[j]]
-                should_merge = False
-                containment = _bbox_containment(pts_i, pts_j)
-                if containment >= 0.45:
-                    should_merge = True
-                elif pi == pj:
-                    if containment >= 0.30:
-                        should_merge = True
-                    elif pi == "cylinder":
-                        ci_xy = pts_i[:, :2].mean(axis=0)
-                        cj_xy = pts_j[:, :2].mean(axis=0)
-                        ri = float(np.percentile(np.linalg.norm(pts_i[:, :2] - ci_xy, axis=1), 90))
-                        rj = float(np.percentile(np.linalg.norm(pts_j[:, :2] - cj_xy, axis=1), 90))
-                        r_max = max(ri, rj, 1.0)
-                        if float(np.linalg.norm(ci_xy - cj_xy)) < 0.30 * r_max:
-                            should_merge = True
-                if should_merge:
-                    groups[i] = np.concatenate([groups[i], groups[j]])
-                    groups.pop(j)
-                    merged = True
-                    break
-            if merged:
-                break
-
-    # Assign final 1..K part IDs (nearest cluster centroid for any tiny unassigned specks)
-    fg_part = np.zeros(len(fg_pts_world), dtype=np.uint8)
-    group_centers = []
-    for k_id, sel in enumerate(groups, start=1):
-        fg_part[sel] = k_id
-        group_centers.append(pts_mm[sel].mean(axis=0))
-
-    unassigned = fg_part == 0
-    if np.any(unassigned):
-        gc = np.stack(group_centers, axis=0)
-        dists = np.linalg.norm(pts_mm[unassigned][:, None, :] - gc[None, :, :], axis=2)
-        fg_part[unassigned] = (np.argmin(dists, axis=1) + 1).astype(np.uint8)
+    fg_part = split_parts(fg_pts_world, fg_normals, raw_clusters)
 
     vals, cnts = np.unique(fg_prim, return_counts=True)
     summary = {CLASS_TO_PRIMITIVE.get(int(v), str(v)): int(c) for v, c in zip(vals, cnts)}
     print(
         f"[edit_real_scan] CNN labeled {len(fg_pts_world)} real points into "
-        f"{len(groups)} part(s) | prims={summary} | amodal_voxels={int((occ_prob >= 0.5).sum())}"
+        f"{fg_part.max()} part(s) | prims={summary} | amodal_voxels={int((occ_prob >= 0.5).sum())}"
     )
     return fg_prim, fg_part, summary
 
@@ -210,9 +165,10 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
     t0 = time.perf_counter()
-    pts_world, unit_to_mm = _load_mesh_points_blender_world(args.scan)
+    pts_world, normals_world, unit_to_mm = _load_mesh_points_blender_world(args.scan)
     isolated = whole_scan(pts_world) if args.no_remove_table else isolate_object(pts_world)
     fg_pts = isolated.points
+    fg_normals = normals_world[cKDTree(pts_world).query(fg_pts)[1]]
     size_mm = np.ptp(fg_pts, axis=0) * unit_to_mm
     print(
         f"[edit_real_scan] Object: {size_mm[0]:.0f} x {size_mm[1]:.0f} x {size_mm[2]:.0f} mm, "
@@ -222,7 +178,7 @@ def main() -> None:
 
     t1 = time.perf_counter()
     fg_prim, fg_part, _ = _predict_per_point_cnn_labels(
-        fg_pts, unit_to_mm, args.checkpoint, device
+        fg_pts, fg_normals, unit_to_mm, args.checkpoint, device
     )
     t_cnn = time.perf_counter() - t1
 
@@ -260,6 +216,8 @@ def main() -> None:
         str(blend_out),
         "--render",
         str(render_before),
+        "--render-parts",
+        str(out_dir / f"{name}_real_parts.png"),
     ]
     if render_deformed is not None:
         cmd.extend(["--render-deformed", str(render_deformed)])

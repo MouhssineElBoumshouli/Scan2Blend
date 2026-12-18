@@ -17,8 +17,8 @@ this compiler operates directly on the user's real scanned mesh:
   3. Cuts the object straight at floor level, closes the base (never the open top of
      a cup), and centers it on the Blender floor at (0, 0, 0). See real_mesh_cleanup.py.
   4. Writes CNN-predicted primitive classes (`CNN_Cylinder`, `CNN_Box`, etc.) and
-     part IDs (`CNN_Part_01`, ...) as Blender Vertex Groups, and splits distinct
-     multi-part objects into separate textured Blender objects when K >= 2.
+     part IDs (`CNN_Part_01`, ...) as Blender Vertex Groups. With 2+ parts, each part
+     becomes its own visible object and the whole object is kept, hidden.
   5. Attaches live non-destructive modifiers right onto the real textured mesh:
      `Edit_Lattice_Cage`, `Edit_Taper`, `Edit_Stretch`, `Edit_Twist`, `Edit_Smooth`
      plus a hidden clean-quad `Sculpt_Quad_Copy` ready for Sculpt Mode.
@@ -39,6 +39,7 @@ from mathutils.kdtree import KDTree
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from real_mesh_cleanup import cut_out_object  # noqa: E402
+from real_mesh_parts import pull_apart, render_part_colors, split_into_parts  # noqa: E402
 
 PRIM_GROUP_NAMES: dict[int, str] = {
     1: "CNN_Box",
@@ -61,6 +62,7 @@ def _parse_args() -> argparse.Namespace:
     p.add_argument("--labels", required=True, type=str)
     p.add_argument("--out", required=True, type=str)
     p.add_argument("--render", default=None, type=str)
+    p.add_argument("--render-parts", default=None, type=str)
     p.add_argument("--render-deformed", default=None, type=str)
     return p.parse_args(argv)
 
@@ -165,34 +167,6 @@ def _assign_cnn_vertex_groups(
             valid_parts[p_id] = v_indices
 
     return valid_parts
-
-
-def _split_into_real_parts(
-    base_obj: bpy.types.Object,
-    valid_parts: dict[int, list[int]],
-    parts_col: bpy.types.Collection,
-) -> list[bpy.types.Object]:
-    """Split a multi-part real textured mesh into separate named textured Blender objects."""
-    part_objs: list[bpy.types.Object] = []
-    for part_id, keep_indices in sorted(valid_parts.items()):
-        keep_set = set(keep_indices)
-        dup_mesh = base_obj.data.copy()
-        dup_mesh.name = f"RealPart_{part_id:02d}_mesh"
-        dup_obj = bpy.data.objects.new(f"RealPart_{part_id:02d}", dup_mesh)
-        parts_col.objects.link(dup_obj)
-
-        bm = bmesh.new()
-        bm.from_mesh(dup_obj.data)
-        bm.verts.ensure_lookup_table()
-        del_v = [v for v in bm.verts if v.index not in keep_set]
-        if del_v:
-            bmesh.ops.delete(bm, geom=del_v, context="VERTS")
-        bm.normal_update()
-        bm.to_mesh(dup_obj.data)
-        bm.free()
-        dup_obj.data.update()
-        part_objs.append(dup_obj)
-    return part_objs
 
 
 def _attach_live_edit_modifiers(
@@ -365,21 +339,17 @@ def main() -> None:
     kd, shift = cut_out_object(
         main_obj, fg_pts, fg_match_radius, table_plane, table_cut_height
     )
-    valid_parts = _assign_cnn_vertex_groups(main_obj, kd, shift, fg_prim, fg_part)
+    _assign_cnn_vertex_groups(main_obj, kd, shift, fg_prim, fg_part)
 
-    # Always keep the intact real textured mesh visible & editable; if >=2 distinct
-    # parts are detected, ALSO provide face-based split parts in an optional hidden collection
-    _attach_live_edit_modifiers(main_obj, deformers_col)
+    parts_col = _make_collection("CNN_Parts", root_col)
+    parts = split_into_parts(main_obj, kd, shift, fg_part, parts_col)
+    editable_objs: list[bpy.types.Object] = parts or [main_obj]
+    for obj in [main_obj, *parts]:
+        _attach_live_edit_modifiers(obj, deformers_col)
     _create_sculpt_quad_copy(main_obj, sculpt_col)
-    editable_objs: list[bpy.types.Object] = [main_obj]
-
-    if len(valid_parts) >= 2:
-        parts_col = _make_collection("CNN_Split_Parts", root_col)
-        part_objs = _split_into_real_parts(main_obj, valid_parts, parts_col)
-        for po in part_objs:
-            po.location = main_obj.location.copy()
-            po.hide_viewport = True
-            po.hide_render = True
+    if parts:
+        for obj in (main_obj, main_obj.modifiers["Edit_Lattice_Cage"].object):
+            obj.hide_viewport = obj.hide_render = True
 
     _setup_studio_and_viewport(editable_objs, studio_col)
 
@@ -405,9 +375,14 @@ def main() -> None:
         bpy.ops.render.render(write_still=True)
         print(f"[build_real_mesh_blend] Rendered real object preview -> {rp}")
 
+    if args.render_parts and parts:
+        render_part_colors(str(Path(args.render_parts).resolve()))
+
     if args.render_deformed:
         # Prove live non-destructive deformation in-memory (without overwriting the clean .blend!)
-        for eo in editable_objs:
+        if parts:
+            pull_apart(parts)
+        for eo in [] if parts else editable_objs:
             taper = eo.modifiers.get("Edit_Taper")
             stretch = eo.modifiers.get("Edit_Stretch")
             if taper is not None:

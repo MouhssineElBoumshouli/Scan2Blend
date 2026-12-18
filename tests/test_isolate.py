@@ -35,7 +35,9 @@ def _bed(n: int) -> np.ndarray:
 
 class IsolateTests(unittest.TestCase):
     def test_small_bottle_wins_over_big_bed(self) -> None:
-        pts = np.vstack([_floor(0.7, 200_000), _bed(60_000), _cylinder(0.04, 0.27, 10_000, (0.0, -0.1))])
+        floor = _floor(0.7, 200_000)
+        floor = floor[floor[:, 1] < 0.35]  # a phone never sees the floor under the bed
+        pts = np.vstack([floor, _bed(60_000), _cylinder(0.04, 0.27, 10_000, (0.0, -0.1))])
         obj = isolate_object(pts)
         np.testing.assert_allclose(np.ptp(obj.points, axis=0)[:2], [0.08, 0.08], atol=0.005)
         self.assertGreater(obj.points[:, 2].max(), 0.26)
@@ -52,6 +54,14 @@ class IsolateTests(unittest.TestCase):
         pts = _cylinder(0.04, 0.2, 20_000)
         obj = isolate_object(pts)
         self.assertEqual(len(obj.points), len(pts))
+        self.assertTrue(np.all(obj.points @ obj.plane[:3] + obj.plane[3] > obj.cut_height))
+
+    def test_tray_is_not_mistaken_for_a_table(self) -> None:
+        tray = RNG.uniform(-0.2, 0.2, (40_000, 3))
+        tray[:, 2] = np.where(np.arange(40_000) % 2, 0.03, 0.0)
+        pts = np.vstack([tray, _cylinder(0.02, 0.35, 5_000)])
+        obj = isolate_object(pts)
+        self.assertEqual(len(obj.points), 40_000)
         self.assertTrue(np.all(obj.points @ obj.plane[:3] + obj.plane[3] > obj.cut_height))
 
 

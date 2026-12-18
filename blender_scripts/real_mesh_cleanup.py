@@ -12,7 +12,19 @@ DUST_VERTS = 8
 MAX_GAP_FRACTION = 0.25
 
 
+def position_key(co: Vector) -> tuple[float, ...]:
+    return tuple(round(c, 6) for c in co)
+
+
 def _connected_components(bm: bmesh.types.BMesh) -> list[list[bmesh.types.BMVert]]:
+    """Group verts that hang together, treating verts at the same spot as joined.
+
+    glTF splits vertices along texture seams. Without this, a flat patch of lid made of
+    a few big triangles looks like a loose speck.
+    """
+    twins: dict[tuple[float, ...], list[bmesh.types.BMVert]] = {}
+    for vert in bm.verts:
+        twins.setdefault(position_key(vert.co), []).append(vert)
     seen: set[bmesh.types.BMVert] = set()
     components = []
     for start in bm.verts:
@@ -23,8 +35,8 @@ def _connected_components(bm: bmesh.types.BMesh) -> list[list[bmesh.types.BMVert
         while stack:
             vert = stack.pop()
             component.append(vert)
-            for edge in vert.link_edges:
-                other = edge.other_vert(vert)
+            linked = [edge.other_vert(vert) for edge in vert.link_edges]
+            for other in linked + twins[position_key(vert.co)]:
                 if other not in seen:
                     seen.add(other)
                     stack.append(other)
@@ -33,8 +45,6 @@ def _connected_components(bm: bmesh.types.BMesh) -> list[list[bmesh.types.BMVert
 
 
 def _drop_dust(bm: bmesh.types.BMesh) -> None:
-    # glTF splits vertices along texture seams, so a small island is usually a real
-    # piece of the object. Only specks are safe to drop.
     dust = [v for c in _connected_components(bm) if len(c) < DUST_VERTS for v in c]
     if dust:
         bmesh.ops.delete(bm, geom=dust, context="VERTS")
@@ -65,7 +75,7 @@ def _welded_rim_copy(bm: bmesh.types.BMesh, rim: list[bmesh.types.BMEdge]) -> li
     for edge in rim:
         ends = []
         for vert in edge.verts:
-            key = tuple(round(c, 6) for c in vert.co)
+            key = position_key(vert.co)
             if key not in welded:
                 welded[key] = bm.verts.new(vert.co)
             ends.append(welded[key])
@@ -87,8 +97,8 @@ def _bridge_gaps(bm: bmesh.types.BMesh, edges: list[bmesh.types.BMEdge]) -> None
             loose.remove(nearest)
 
 
-def _close_base(bm: bmesh.types.BMesh, rim: list[bmesh.types.BMEdge], down: Vector) -> int:
-    """Fill the cut with flat faces in the rim's own colour. Returns the faces added."""
+def close_opening(bm: bmesh.types.BMesh, rim: list[bmesh.types.BMEdge], outward: Vector) -> int:
+    """Fill an opening with flat faces in the rim's own colour. Returns the faces added."""
     if len(rim) < 3:
         return 0
     uv = bm.loops.layers.uv.active
@@ -97,7 +107,7 @@ def _close_base(bm: bmesh.types.BMesh, rim: list[bmesh.types.BMEdge], down: Vect
 
     edges = _welded_rim_copy(bm, rim)
     _bridge_gaps(bm, edges)
-    filled = bmesh.ops.triangle_fill(bm, edges=edges, use_beauty=True, use_dissolve=False, normal=down)
+    filled = bmesh.ops.triangle_fill(bm, edges=edges, use_beauty=True, use_dissolve=False, normal=outward)
     faces = [g for g in filled["geom"] if isinstance(g, bmesh.types.BMFace)]
     for face in faces:
         face.material_index = material
@@ -133,7 +143,7 @@ def cut_out_object(
         bm.free()
         raise RuntimeError("Table filtering removed almost all vertices; check scan alignment.")
     bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
-    base_faces = _close_base(bm, [e for e in rim if e.is_valid], -Vector(plane[:3].tolist()))
+    base_faces = close_opening(bm, [e for e in rim if e.is_valid], -Vector(plane[:3].tolist()))
 
     # Centre the mesh on its own origin so taper, stretch and twist act symmetrically.
     coords = np.array([v.co for v in bm.verts])

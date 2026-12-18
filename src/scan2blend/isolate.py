@@ -17,6 +17,8 @@ COARSE_POINTS = 40_000
 MIN_PLANE_INLIER_RATIO = 0.28
 MIN_PLANE_UPRIGHTNESS = 0.75
 MIN_CLUSTER_POINTS = 100
+MAX_BELOW_FLOOR = 0.03
+MAX_FLOOR_COVERED = 0.25
 
 
 @dataclass(frozen=True)
@@ -52,6 +54,22 @@ def _fit_floor(pts: np.ndarray, threshold: float) -> tuple[np.ndarray, float] | 
 
 def _height(pts: np.ndarray, plane: np.ndarray) -> np.ndarray:
     return pts @ plane[:3] + plane[3]
+
+
+def _is_real_floor(pts: np.ndarray, plane: np.ndarray, threshold: float) -> bool:
+    """Tell a floor from a flat object, such as a tray scanned with the room already removed.
+
+    A floor has nothing under it and mostly open air above it. A tray has both its
+    underside and its top.
+    """
+    height = _height(pts, plane)
+    if np.mean(height < -1.5 * threshold) > MAX_BELOW_FLOOR:
+        return False
+    cell = 0.02 * float(np.linalg.norm(np.ptp(pts, axis=0)))
+    cells = np.floor(pts[:, :2] / cell).astype(np.int64)
+    floor = {tuple(c) for c in cells[np.abs(height) <= threshold]}
+    other = {tuple(c) for c in cells[height > 1.5 * threshold]}
+    return len(floor & other) / max(len(floor), 1) <= MAX_FLOOR_COVERED
 
 
 def _clusters(pts: np.ndarray, eps: float, min_points: int) -> list[np.ndarray]:
@@ -126,6 +144,8 @@ def isolate_object(pts: np.ndarray) -> IsolatedObject:
     if fitted is None or fitted[1] < MIN_PLANE_INLIER_RATIO:
         return whole_scan(pts)
     plane, _ = fitted
+    if not _is_real_floor(coarse_pts, plane, threshold):
+        return whole_scan(pts)
     cut = threshold * 1.05
     above = coarse_pts[_height(coarse_pts, plane) > cut]
     clusters = [
