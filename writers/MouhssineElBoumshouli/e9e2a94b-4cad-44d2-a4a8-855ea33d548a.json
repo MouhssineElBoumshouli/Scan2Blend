@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-17T23:49:42.394Z",
+  "lastSyncAt": "2026-12-18T14:22:08.022Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -73,6 +73,20 @@
       ],
       "note": "Phase 3: 2.5D Multi-View CNN, 3D Amodal Voxel CNN, primitive fitter -> Blender, Colab notebook & tests",
       "claimedAt": "2026-12-17T23:28:40.427Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "90604413-863a-48be-8f40-028fb78c7b41",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "scripts/reconstruct_scan.py",
+        "src/scan2blend/reconstruct.py"
+      ],
+      "note": "Phase 4: Add Polycam Y-up + table/DBSCAN foreground isolation and test trained A100 model on real glass scan",
+      "claimedAt": "2026-12-18T14:22:08.022Z",
       "releasedAt": null
     }
   ],
@@ -481,6 +495,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-17T23:49:31.140Z"
+    },
+    {
+      "activityId": "4945476b-91cd-4d91-9738-65396be93807",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed scripts/reconstruct_scan.py, src/scan2blend/reconstruct.py.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T14:22:08.022Z"
     }
   ]
 }
