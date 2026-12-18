@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T17:32:06.892Z",
+  "lastSyncAt": "2026-12-18T17:40:35.578Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -630,6 +630,41 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T17:29:49.251Z"
+    },
+    {
+      "handoffId": "d69cae2e-0a48-4876-9c78-ace369c4f008",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Added the class-demo app: double-click Scan2Blend.bat, drop a phone scan, see the CNN's regions and shapes, pull the parts apart, open in Blender. Runs locally with no internet. app/server.py is the shell, app/jobs.py the tested rules, app/static the page. edit_real_scan.py gained --no-previews and --export-glb.",
+      "left": "App commit is local, not pushed. Presentation still to do. best.pt is not in Git: each teammate must copy it to outputs/trained_checkpoints/voxel_3d/.",
+      "risks": "Part-splitting thresholds were tuned on five real scans.",
+      "files": [
+        "app/server.py",
+        "app/jobs.py",
+        "app/static",
+        "Scan2Blend.bat",
+        "README.md",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_parts.py",
+        "tests/test_app_jobs.py"
+      ],
+      "commit": "4a8d575b0147ddf2d5a26ee70c6815a7351b61a1",
+      "fileHashes": {
+        "app/server.py": "2c53c469bf6d7bf6a00229b0edbb2f7ee676d680",
+        "app/jobs.py": "f3ac460a459a1e31614b2e18d47eeadad5645bbf",
+        "Scan2Blend.bat": "7985bb488e1d6e8ffe60f575d27cd6c90c19cc8a",
+        "README.md": "247200d6c28b140c916275dcb594084906faf03f",
+        "scripts/edit_real_scan.py": "176e103e72cd0ae383a5a8faef358356e2a0a4e4",
+        "blender_scripts/build_real_mesh_blend.py": "4fa293cacb2c43596cac77c93d2352dd4e206366",
+        "blender_scripts/real_mesh_parts.py": "7cee6b07333082ee14b6d8efe36dfa900c4d53a9",
+        "tests/test_app_jobs.py": "af53026f4e22109ee1edbb3b4db58fca82f47878"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T17:40:35.578Z"
     }
   ],
   "activity": [
@@ -879,6 +914,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T17:32:06.892Z"
+    },
+    {
+      "activityId": "146f4e88-1db2-44a2-8454-dcfc2caf96c5",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T17:40:35.578Z"
     }
   ]
 }
