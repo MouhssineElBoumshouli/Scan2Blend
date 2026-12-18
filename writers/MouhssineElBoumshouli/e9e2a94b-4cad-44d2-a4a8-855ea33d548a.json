@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T14:53:23.969Z",
+  "lastSyncAt": "2026-12-18T15:00:23.975Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -399,12 +399,13 @@
       "left": null,
       "risks": null,
       "files": [
+        "notebooks/train_colab.ipynb",
+        "README.md",
         "blender_scripts/build_real_mesh_blend.py",
         "scripts/edit_real_scan.py",
         "scripts/reconstruct_scan.py",
         "src/scan2blend/reconstruct.py",
         "src/scan2blend/sculta_compiler.py",
-        "notebooks/train_colab.ipynb",
         "tests/test_augmentations.py",
         "scripts/build_dataset.py",
         "src/scan2blend/augmentations.py",
@@ -414,7 +415,6 @@
         ".gitignore",
         "blender_scripts/build_blend.py",
         "blender_scripts/verify_editability.py",
-        "README.md",
         "requirements.txt",
         "scripts/run_phase1_demo.py",
         "src/scan2blend/__init__.py",
@@ -426,14 +426,15 @@
         "src/scan2blend/sculta_runner.py",
         "STRATEGY_AND_ARCHITECTURE.md"
       ],
-      "commit": "802f885e41176aba161915e7dc507f58782b773a",
+      "commit": "9274d275a5f19576d9f6ca656a827347fb076d1e",
       "fileHashes": {
+        "notebooks/train_colab.ipynb": "41b5184a2ddab99af9f75c46b552997c7a0eb128",
+        "README.md": "85ee926d6095e75aa9a04b1a87e2749dc60cc2c3",
         "blender_scripts/build_real_mesh_blend.py": "23488f275342feee77083a15531ac126f03b866f",
         "scripts/edit_real_scan.py": "24f8e9621dc091a4f36978575e5de6d90cfb6426",
         "scripts/reconstruct_scan.py": "d4d5b75d8c2ca01fd519559735071cb47635f20e",
         "src/scan2blend/reconstruct.py": "93ddd3524ba0c78352c22883d7679f5410a410ad",
         "src/scan2blend/sculta_compiler.py": "02f22d811e888bc9f01fabb796cc056663dc1f43",
-        "notebooks/train_colab.ipynb": "c6f6565d0660eb9ee24ac9dc79d0cdb1c31f7e48",
         "tests/test_augmentations.py": "a649cea11cbba58eeb906c5589a5e9b09f8340cd",
         "scripts/build_dataset.py": "92298fe056cce180fb947c59499759b8194a287a",
         "src/scan2blend/augmentations.py": "23481d785bf5abd3eaae1896ae07a41c61955324",
@@ -443,7 +444,6 @@
         ".gitignore": "9288191524c35da972bddebf928e4df3be7ae9ee",
         "blender_scripts/build_blend.py": "301a69caa50891585cb34cfd53196b491cffe85d",
         "blender_scripts/verify_editability.py": "50bcaaac0d4e2a4a24f3d21236a7d777e6440999",
-        "README.md": "686c349e3871f98756d5f145f72f8fa981c326b5",
         "requirements.txt": "49cbdc2c39be27a77f551df32ca51d437037fb08",
         "scripts/run_phase1_demo.py": "5eaf7a7add6f72b9d77f3fed0d4a0d4e9648bafa",
         "src/scan2blend/__init__.py": "7b506bafa20c200a1043106bbe15d39a887748ff",
@@ -456,7 +456,7 @@
         "STRATEGY_AND_ARCHITECTURE.md": "caae1ee0c65a8ba5d2781744f6343a6efcf2c425"
       },
       "automatic": true,
-      "createdAt": "2026-12-18T14:53:23.969Z"
+      "createdAt": "2026-12-18T15:00:23.975Z"
     }
   ],
   "activity": [
