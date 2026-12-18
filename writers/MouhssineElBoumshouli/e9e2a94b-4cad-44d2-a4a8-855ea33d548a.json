@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T14:22:08.022Z",
+  "lastSyncAt": "2026-12-18T14:28:10.299Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -376,6 +376,30 @@
       },
       "automatic": true,
       "createdAt": "2026-12-17T23:49:42.394Z"
+    },
+    {
+      "handoffId": "2222de1d-2e7e-425c-8005-6a87d51ee32c",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Completed first real-world phone scan reconstruction using the A100-trained 3D Voxel CNN (best.pt, val occ_IoU=0.909). Upgraded reconstruct_scan.py with glTF Y-up->Z-up conversion and RANSAC+DBSCAN tabletop removal/foreground isolation, upgraded reconstruct.py with coaxial cylinder merging, noisy freeform peel cleanup, and raw-scan open-top hollow detection, and fixed Sculta cwd resolution. Real Polycam glass scan (18_12_2026.glb) reconstructed in 3.8s into a clean hollow editable Blender 5.3 .blend + exact .step CAD file, passing +25% live slider editability verification.",
+      "left": "Commit and push Phase 4 real-scan improvements to PR #2, test 2-3 more real phone scans (e.g. mug, box, bracket), and prepare final class slides/report figures.",
+      "risks": "Polycam photogrammetry without LiDAR exports uncalibrated arbitrary scale; users can pass --target-size-mm to scale reconstructed parts to exact real-world millimeters.",
+      "files": [
+        "scripts/reconstruct_scan.py",
+        "src/scan2blend/reconstruct.py",
+        "src/scan2blend/sculta_compiler.py"
+      ],
+      "commit": "802f885e41176aba161915e7dc507f58782b773a",
+      "fileHashes": {
+        "scripts/reconstruct_scan.py": "d4d5b75d8c2ca01fd519559735071cb47635f20e",
+        "src/scan2blend/reconstruct.py": "93ddd3524ba0c78352c22883d7679f5410a410ad",
+        "src/scan2blend/sculta_compiler.py": "02f22d811e888bc9f01fabb796cc056663dc1f43"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T14:28:10.299Z"
     }
   ],
   "activity": [
@@ -505,6 +529,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T14:22:08.022Z"
+    },
+    {
+      "activityId": "155579fe-553c-4931-9562-6fb70a75e6b6",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T14:28:10.299Z"
     }
   ]
 }
