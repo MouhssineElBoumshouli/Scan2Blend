@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T14:28:25.392Z",
+  "lastSyncAt": "2026-12-18T14:33:13.732Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -87,6 +87,20 @@
       ],
       "note": "Phase 4: Add Polycam Y-up + table/DBSCAN foreground isolation and test trained A100 model on real glass scan",
       "claimedAt": "2026-12-18T14:22:08.022Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "94c0ae99-3350-4b78-81f8-1d349390c69b",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "blender_scripts/build_real_mesh_blend.py",
+        "scripts/edit_real_scan.py"
+      ],
+      "note": "Build real-mesh preserving CNN -> Blender 5.3 editable pipeline (preserves 4K texture & exact geometry)",
+      "claimedAt": "2026-12-18T14:33:13.731Z",
       "releasedAt": null
     }
   ],
@@ -543,6 +557,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T14:28:10.299Z"
+    },
+    {
+      "activityId": "a5830dd0-efa2-46d2-8b35-a892eb65b076",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed blender_scripts/build_real_mesh_blend.py, scripts/edit_real_scan.py.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T14:33:13.731Z"
     }
   ]
 }
