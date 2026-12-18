@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T22:48:06.841Z",
+  "lastSyncAt": "2026-12-18T22:55:30.482Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -772,6 +772,40 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T18:16:49.912Z"
+    },
+    {
+      "handoffId": "fc93b9ca-77ef-4e62-a658-7245c28b5cec",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Added \"Export .blend\" under \"Open in Blender\". It asks where to save and suggests the object's name. Version is now 1.1.0 and dist\\Scan2Blend-Setup.exe is rebuilt. Tested in Chrome and in the app's own window: the saved file is identical to the original. Yassine's three fixes (b9fcf4c) are reviewed and merged into the local branch.",
+      "left": "Not committed or pushed yet. Then publish 1.1.0 on GitHub and merge PR #2.",
+      "risks": null,
+      "files": [
+        "app/static/index.html",
+        "app/static/js/studio.js",
+        "app/static/css/studio.css",
+        "app/static/css/base.css",
+        "app/desktop.py",
+        "app/results.py",
+        "packaging/installer.iss",
+        "README.md"
+      ],
+      "commit": "b9fcf4caa9050bec4b21e917026fcf50057c1d8c",
+      "fileHashes": {
+        "app/static/index.html": "c7c6c6b82ceb7f534863eca97a4c6114a985049e",
+        "app/static/js/studio.js": "25a6cbf8813fa0ffb9a77a8b4ae57a03fd91c812",
+        "app/static/css/studio.css": "8c7b2b336032bb1e459c95b9db9929e8a9b113f4",
+        "app/static/css/base.css": "e1c93db66fa1e302b0e7697e3ec093ea663f6086",
+        "app/desktop.py": "57e15ca122a9f32e23ad5bf4e07485033a4961fd",
+        "app/results.py": "a793ec517730eefb0f9efd61c4185cc2f18c9cbc",
+        "packaging/installer.iss": "c0fdfc508896f88b61cd4d1a3fad983b5b8132e4",
+        "README.md": "7beed263bad80962bd5254d953561ff767af7e08"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T22:55:30.482Z"
     }
   ],
   "activity": [
@@ -1061,6 +1095,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T22:48:06.841Z"
+    },
+    {
+      "activityId": "70c4e349-3d2c-4d9f-8765-90225246ebb5",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T22:55:30.482Z"
     }
   ]
 }
