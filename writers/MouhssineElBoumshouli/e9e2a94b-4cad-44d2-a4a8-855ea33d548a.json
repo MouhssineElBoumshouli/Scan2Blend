@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T23:29:41.660Z",
+  "lastSyncAt": "2026-12-18T23:35:00.254Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -277,6 +277,29 @@
       ],
       "note": "Polish before presenting: Blender file opens ready to edit, clear Blender version check, README and help",
       "claimedAt": "2026-12-18T23:08:41.104Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "fad49aed-7484-4004-ba83-a958f956c165",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "app/updates.py",
+        "app/server.py",
+        "app/static/index.html",
+        "app/static/js/main.js",
+        "app/static/js/update.js",
+        "app/static/css/gallery.css",
+        "packaging/installer.iss",
+        "packaging/build.ps1",
+        "packaging/scan2blend.spec",
+        "tests/test_updates.py",
+        "README.md"
+      ],
+      "note": "Add an Update button that downloads and installs new versions",
+      "claimedAt": "2026-12-18T23:35:00.253Z",
       "releasedAt": null
     }
   ],
@@ -1177,6 +1200,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T23:29:33.459Z"
+    },
+    {
+      "activityId": "ec7573fe-fa6b-4d02-b9bf-152ec15adefa",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed app/updates.py, app/server.py, app/static/index.html and 8 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T23:35:00.253Z"
     }
   ]
 }
