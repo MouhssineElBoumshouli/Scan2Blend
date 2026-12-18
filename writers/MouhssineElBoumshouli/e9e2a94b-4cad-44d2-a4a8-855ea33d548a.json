@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T15:00:23.975Z",
+  "lastSyncAt": "2026-12-18T16:44:01.644Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -114,6 +114,22 @@
       ],
       "note": "Implement and test real textured scan Blender builder only",
       "claimedAt": "2026-12-18T14:35:02.411Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "da0801c7-f9df-410f-89db-f5410783b2c1",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "src/scan2blend/isolate.py",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "tests/test_isolate.py"
+      ],
+      "note": "Fix object isolation when a small object is scanned in a whole room (bottle vs bed)",
+      "claimedAt": "2026-12-18T16:44:01.644Z",
       "releasedAt": null
     }
   ],
@@ -626,6 +642,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T14:53:09.226Z"
+    },
+    {
+      "activityId": "4b973b4b-af37-4cb3-9ef3-d62461bb6cfe",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed src/scan2blend/isolate.py, scripts/edit_real_scan.py, blender_scripts/build_real_mesh_blend.py and 1 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T16:44:01.644Z"
     }
   ]
 }
