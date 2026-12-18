@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T22:55:35.764Z",
+  "lastSyncAt": "2026-12-18T23:08:41.105Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -254,6 +254,29 @@
       ],
       "note": "Add an Export button under Open in Blender that saves the .blend file",
       "claimedAt": "2026-12-18T22:48:06.841Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "5c576632-647d-45cb-8a4b-1e252fc54ab7",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_parts.py",
+        "src/scan2blend/blender_compiler.py",
+        "app/server.py",
+        "app/results.py",
+        "app/jobs.py",
+        "app/static/index.html",
+        "app/static/css/base.css",
+        "tests/test_app_jobs.py",
+        "packaging/installer.iss",
+        "README.md"
+      ],
+      "note": "Polish before presenting: Blender file opens ready to edit, clear Blender version check, README and help",
+      "claimedAt": "2026-12-18T23:08:41.104Z",
       "releasedAt": null
     }
   ],
@@ -1105,6 +1128,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T22:55:30.482Z"
+    },
+    {
+      "activityId": "762c91d9-df6e-4dbe-954f-c963eca5c314",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed blender_scripts/build_real_mesh_blend.py, blender_scripts/real_mesh_parts.py, src/scan2blend/blender_compiler.py and 8 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T23:08:41.104Z"
     }
   ]
 }
