@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T17:22:31.747Z",
+  "lastSyncAt": "2026-12-18T17:25:56.806Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -166,6 +166,26 @@
       ],
       "note": "Handle pre-cropped scans, fix lid hole, separate parts (cap/handle/lid) from the body",
       "claimedAt": "2026-12-18T17:22:31.747Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "8c32cb18-99b1-44fb-9048-c7604ccdf9fa",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "src/scan2blend/isolate.py",
+        "src/scan2blend/part_split.py",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_cleanup.py",
+        "blender_scripts/real_mesh_parts.py",
+        "tests/test_isolate.py",
+        "tests/test_part_split.py"
+      ],
+      "note": "Same task, plus real_mesh_parts.py: each part becomes its own editable Blender object",
+      "claimedAt": "2026-12-18T17:25:56.806Z",
       "releasedAt": null
     }
   ],
@@ -762,6 +782,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T17:22:31.747Z"
+    },
+    {
+      "activityId": "ce69b89c-9948-47bb-8b33-f1fa3c2a0e0b",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed src/scan2blend/isolate.py, src/scan2blend/part_split.py, scripts/edit_real_scan.py and 5 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T17:25:56.806Z"
     }
   ]
 }
