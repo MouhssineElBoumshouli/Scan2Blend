@@ -28,7 +28,8 @@ import torch
 import trimesh
 from scipy.spatial import cKDTree
 
-ROOT = Path(__file__).resolve().parents[1]
+# The installed app unpacks the project's files into sys._MEIPASS.
+ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(ROOT / "src"))
 
 from scan2blend.blender_compiler import find_blender_binary  # noqa: E402

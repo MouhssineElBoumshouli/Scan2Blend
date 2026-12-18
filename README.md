@@ -4,13 +4,27 @@ Scan2Blend aims to turn a scan of an arbitrary object into an editable Blender 5
 
 ## Use the app
 
-Double-click `Scan2Blend.bat`. It opens a page in your browser that runs only on this computer and needs no internet.
+Run `Scan2Blend-Setup.exe`. It needs Windows 10 or 11 (64-bit), no administrator password, and no graphics card. Install [Blender 5.3](https://www.blender.org/download/) as well; it is free.
 
 1. Drop in a phone scan (`.glb`, `.obj`, `.ply`, or a `.zip` holding one).
 2. See what the CNN finds, then the separate parts.
 3. Click **Open in Blender** to edit each part.
 
-It needs the Setup below, Blender 5.3, and the trained model at `outputs/trained_checkpoints/voxel_3d/best.pt` (not stored in Git). Results are kept in `outputs/app/`; delete a folder there to remove a scan from the list.
+Everything runs on your own computer, without internet. Your objects are kept in `%LOCALAPPDATA%\Scan2Blend\objects`, and stay there if you uninstall the app.
+
+The installer is not signed, so Windows may show "Windows protected your PC". Click **More info**, then **Run anyway**.
+
+### Run it from this folder
+
+Follow the Setup below, put the trained model at `outputs/trained_checkpoints/voxel_3d/best.pt` (it is not stored in Git), then double-click `Scan2Blend.bat`. Objects are kept in `outputs/app/`.
+
+### Build the installer
+
+```powershell
+powershell -ExecutionPolicy Bypass -File packaging\build.ps1
+```
+
+This needs [uv](https://docs.astral.sh/uv/), the trained model, and the four sample objects in `outputs/app/`. It writes `dist\Scan2Blend-Setup.exe`.
 
 ## Setup
 
@@ -39,8 +53,10 @@ The visualizer writes a five-row diagnostic PNG beside the sample unless `--out`
 ## Layout
 
 ```text
+app/               The Scan2Blend app: window, local server, and page
 blender_scripts/   Blender build and editability utilities
 data/              Generated dataset and manifests
+packaging/         Recipes for the Windows installer
 scripts/           Phase demos, dataset builder, and sample visualizer
 src/scan2blend/    Pipeline, geometry, tensor, and export modules
 requirements.txt   Python dependencies

@@ -1,0 +1,7 @@
+numpy==2.4.6
+scipy==1.17.1
+trimesh==5.2.5
+open3d==0.20.0
+pydantic>=2.6
+pyinstaller
+pywebview

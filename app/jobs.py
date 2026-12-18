@@ -29,6 +29,16 @@ def job_name(filename: str, taken: set[str]) -> str:
     return name
 
 
+def clean_title(text: str) -> str:
+    return " ".join(text.split())[:60]
+
+
+def title_from_filename(filename: str) -> str:
+    stem = PurePosixPath(filename.replace("\\", "/")).stem
+    title = clean_title(re.sub(r"[-_]+", " ", stem))
+    return title[:1].upper() + title[1:] or "Scan"
+
+
 def _unzip_scan(data: bytes) -> tuple[str, bytes]:
     try:
         archive = zipfile.ZipFile(io.BytesIO(data))

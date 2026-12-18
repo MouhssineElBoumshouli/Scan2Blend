@@ -6,6 +6,8 @@ __pycache__/
 
 # Generated data, renders, and large binary outputs
 outputs/
+.build/
+dist/
 data/
 *.blend1
 *.npz

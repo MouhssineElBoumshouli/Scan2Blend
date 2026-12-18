@@ -12,7 +12,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from app.jobs import STEPS, BadScan, current_step, job_name, read_upload, viewer_points  # noqa: E402
+from app.jobs import STEPS, BadScan, current_step, job_name, read_upload, title_from_filename, viewer_points  # noqa: E402
 
 
 def _zip(*names: str) -> bytes:
@@ -28,6 +28,11 @@ class AppJobTests(unittest.TestCase):
         self.assertEqual(job_name("..\\..\\My Mug!.glb", set()), "my-mug")
         self.assertEqual(job_name("mug.glb", {"mug", "mug-2"}), "mug-3")
         self.assertEqual(job_name("كوب.glb", set()), "scan")
+
+    def test_title_is_readable(self) -> None:
+        self.assertEqual(title_from_filename("nutella-jar.zip"), "Nutella jar")
+        self.assertEqual(title_from_filename("كوب.glb"), "كوب")
+        self.assertEqual(title_from_filename("--.glb"), "Scan")
 
     def test_zip_from_phone_is_unpacked(self) -> None:
         self.assertEqual(read_upload("obj 1.zip", _zip("18_12_2026.glb")), (".glb", b"glTF-data"))
