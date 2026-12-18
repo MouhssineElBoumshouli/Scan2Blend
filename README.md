@@ -1,4 +1,4 @@
-# Scan2Blend (CNN with Yassine)
+# Scan2Blend
 
 Scan2Blend aims to turn a scan of an arbitrary object into an editable Blender 5.3 `.blend` project and a `.step` CAD model. The long-term goal is a CNN-driven pipeline with live slider controls for editing the reconstructed parts.
 
