@@ -37,6 +37,7 @@ svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width:
 .button:active { border-radius: 12px; }
 .button:active::after { opacity: .16; }
 .button.filled { background: var(--primary); color: var(--on-primary); }
+.button.tonal { background: var(--card); text-decoration: none; }
 .button.icon { width: 44px; padding: 0; background: var(--card); color: var(--ink); }
 .button.large { min-height: 60px; padding: 0 32px; border-radius: 30px; font-size: 18px; }
 .button input[type=file] { position: absolute; opacity: 0; inset: 0; width: 100%; cursor: pointer; font-size: 0; }

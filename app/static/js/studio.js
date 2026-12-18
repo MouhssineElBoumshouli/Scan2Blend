@@ -122,7 +122,7 @@ function showProgress({ steps: names, step, done, failed }) {
     return item;
   }));
   steps.forEach((input) => { input.disabled = input.value !== 'scan' && !done; });
-  $('blender').hidden = !done;
+  $('take-away').hidden = !done;
   $('steps').hidden = failed;
 }
 
@@ -149,6 +149,7 @@ export async function openStudio(name) {
   $('gallery').hidden = true;
   $('studio').hidden = false;
   $('title').value = mine.status.title;
+  $('export').href = mine.status.blend;
   describe(null);
   viewer ??= new Viewer($('canvas'));
   viewer.start();
@@ -178,6 +179,7 @@ $('pull').oninput = (event) => {
 };
 $('tint').onchange = attempt(async (event) => (await partsOf(job)).tint(event.target.checked));
 $('blender').onclick = attempt(() => post(`open/${job.name}`));
+$('export').onclick = () => { $('export').download = `${$('title').value.trim() || 'Scan'}.blend`; };
 $('title').onchange = attempt(async (event) => {
   const { title } = await post(`rename/${job.name}`, event.target.value);
   event.target.value = title;

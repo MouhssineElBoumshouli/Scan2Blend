@@ -47,10 +47,16 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m0 0 7-7m-7 7 7 7"/></svg>
     </button>
     <input id="title" aria-label="Object name" maxlength="60" spellcheck="false" autocomplete="off">
-    <button id="blender" class="button filled" hidden>
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M18 14v6H4V6h6"/></svg>
-      Open in Blender
-    </button>
+    <div id="take-away" hidden>
+      <button id="blender" class="button filled">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M18 14v6H4V6h6"/></svg>
+        Open in Blender
+      </button>
+      <a id="export" class="button tonal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+        Export .blend
+      </a>
+    </div>
   </header>
 
   <section id="working" class="card working" aria-live="polite" hidden>

@@ -46,6 +46,7 @@ def _describe(folder: Path) -> dict:
         "name": folder.name,
         "title": _title(folder),
         "model": f"/files/{folder.name}/{folder.name}_parts.glb",
+        "blend": f"/files/{folder.name}/{blend_file(folder.name).name}",
         # Doubles as a version number, so a new picture is not hidden by the cache.
         "pictured": int(picture.stat().st_mtime) if picture.is_file() else 0,
     }

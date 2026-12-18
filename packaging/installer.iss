@@ -2,7 +2,7 @@
 [Setup]
 AppId={{7C1E6E0B-3B0E-4B53-9A44-5C2B1E0D5A21}
 AppName=Scan2Blend
-AppVersion=1.0.0
+AppVersion=1.1.0
 AppPublisher=Scan2Blend
 ; Per user, so nobody needs an administrator password.
 PrivilegesRequired=lowest

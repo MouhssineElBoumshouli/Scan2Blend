@@ -34,6 +34,8 @@ def open_window(url: str) -> bool:
     try:
         import webview
 
+        # Needed for Export; it asks where to save.
+        webview.settings["ALLOW_DOWNLOADS"] = True
         webview.create_window("Scan2Blend", url, width=1360, height=860, min_size=(960, 640), background_color="#fbf1e8")
         webview.start(private_mode=False, storage_path=str(RESULTS.parent / "window"), gui="edgechromium")
     except Exception as error:

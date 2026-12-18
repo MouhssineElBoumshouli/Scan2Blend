@@ -8,7 +8,7 @@ Run `Scan2Blend-Setup.exe`. It needs Windows 10 or 11 (64-bit), no administrator
 
 1. Drop in a phone scan (`.glb`, `.obj`, `.ply`, or a `.zip` holding one).
 2. See what the CNN finds, then the separate parts.
-3. Click **Open in Blender** to edit each part.
+3. Click **Open in Blender** to edit each part, or **Export .blend** to save the file and take it to another computer.
 
 Everything runs on your own computer, without internet. Your objects are kept in `%LOCALAPPDATA%\Scan2Blend\objects`, and stay there if you uninstall the app.
 
