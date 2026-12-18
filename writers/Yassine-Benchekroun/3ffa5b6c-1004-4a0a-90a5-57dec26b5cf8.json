@@ -1,0 +1,19 @@
+{
+  "format": 1,
+  "login": "Yassine-Benchekroun",
+  "displayName": "Yassine-Benchekroun",
+  "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
+  "lastSyncAt": "2026-12-18T00:07:34.270Z",
+  "claims": [],
+  "tasks": [],
+  "notes": [],
+  "activity": [
+    {
+      "activityId": "e7e6f388-5352-414e-a44d-95d284ac2477",
+      "kind": "member.joined",
+      "summary": "Yassine-Benchekroun joined the team.",
+      "thread": null,
+      "createdAt": "2026-12-18T00:07:34.270Z"
+    }
+  ]
+}
