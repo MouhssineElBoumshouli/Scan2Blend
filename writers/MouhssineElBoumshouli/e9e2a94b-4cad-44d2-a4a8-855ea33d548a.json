@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T16:46:11.230Z",
+  "lastSyncAt": "2026-12-18T16:48:13.766Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -490,6 +490,34 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T15:00:23.975Z"
+    },
+    {
+      "handoffId": "50e07c04-c2ca-4ef2-90ca-3e1924782978",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Fixed real-scan isolation: a small object in a room-sized scan (bottle) was dropped and the bed kept. New src/scan2blend/isolate.py picks the central object that does not touch the scan edge, then re-fits the floor near it. New blender_scripts/real_mesh_cleanup.py cuts the object straight at the floor and closes its base. Checked on the cup and bottle scans.",
+      "left": "Not committed. scripts/reconstruct_scan.py still has its own older copy of the isolation code with the same bug; switch it to isolate.py.",
+      "risks": "The CNN treats the bottle as one part; it does not separate cap from body.",
+      "files": [
+        "src/scan2blend/isolate.py",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_cleanup.py",
+        "tests/test_isolate.py"
+      ],
+      "commit": "9274d275a5f19576d9f6ca656a827347fb076d1e",
+      "fileHashes": {
+        "src/scan2blend/isolate.py": "2dcacfdd4f58aa7b17a04a296c3325bd40473cec",
+        "scripts/edit_real_scan.py": "cb086a2a5a5a15dc2c7cce26ee8f6a12f924adff",
+        "blender_scripts/build_real_mesh_blend.py": "5db7b1602e79df74de2710d0b888cfbf2eedd1de",
+        "blender_scripts/real_mesh_cleanup.py": "695c35f8328748cb20d6edbda836f78ab2c8b02b",
+        "tests/test_isolate.py": "4eed1144ec2794a5f1374950c1f95540d4eb4fc8"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T16:48:13.766Z"
     }
   ],
   "activity": [
@@ -689,6 +717,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T16:46:11.230Z"
+    },
+    {
+      "activityId": "9abdc0c1-c46f-4668-976d-cabdd68c9bc5",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T16:48:13.766Z"
     }
   ]
 }
