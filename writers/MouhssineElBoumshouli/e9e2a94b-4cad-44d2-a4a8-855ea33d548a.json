@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T17:29:49.251Z",
+  "lastSyncAt": "2026-12-18T17:32:06.892Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -186,6 +186,27 @@
       ],
       "note": "Same task, plus real_mesh_parts.py: each part becomes its own editable Blender object",
       "claimedAt": "2026-12-18T17:25:56.806Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "581c0b32-7666-4cb3-bd67-976603d7a839",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "app/server.py",
+        "app/jobs.py",
+        "app/static",
+        "Scan2Blend.bat",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_parts.py",
+        "tests/test_app_jobs.py",
+        "README.md"
+      ],
+      "note": "Double-click local app for the class demo: drop a scan, see what the CNN finds, open in Blender",
+      "claimedAt": "2026-12-18T17:32:06.892Z",
       "releasedAt": null
     }
   ],
@@ -848,6 +869,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T17:29:40.951Z"
+    },
+    {
+      "activityId": "159e995c-39c5-4693-8251-23e2535b7def",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed app/server.py, app/jobs.py, app/static and 6 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T17:32:06.892Z"
     }
   ]
 }
