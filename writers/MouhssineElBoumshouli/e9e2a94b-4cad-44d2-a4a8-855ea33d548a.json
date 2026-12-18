@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T17:25:56.806Z",
+  "lastSyncAt": "2026-12-18T17:29:40.951Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -563,6 +563,40 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T16:48:20.901Z"
+    },
+    {
+      "handoffId": "9da9f280-28b1-4b56-b866-2a00dc54142c",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Real scans now split into separate editable Blender objects (lid, cap, handle). New part_split.py: the CNN's regions are suggestions, accepted only where the cut follows an inward crease. New real_mesh_parts.py builds one closed, textured object per part. Also fixed: a tray mistaken for a table, and a hole punched in a jar lid.",
+      "left": "Not committed. Next: simple double-click app for the class demo. reconstruct_scan.py still has old isolation code.",
+      "risks": "Thresholds in part_split.py were tuned on only five real scans; test on new objects.",
+      "files": [
+        "src/scan2blend/isolate.py",
+        "src/scan2blend/part_split.py",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_cleanup.py",
+        "blender_scripts/real_mesh_parts.py",
+        "tests/test_isolate.py",
+        "tests/test_part_split.py"
+      ],
+      "commit": "d2d288ad68971698a7efceaf23b67bae89eb55c0",
+      "fileHashes": {
+        "src/scan2blend/isolate.py": "2d22a3b672afa08598a2df54c74bdf1ec83ffab3",
+        "src/scan2blend/part_split.py": "b75efe1e091feba2ef29fef3677f451b07d3e2a0",
+        "scripts/edit_real_scan.py": "d5db7fede343478ea256f98d55abdab2f140bd1e",
+        "blender_scripts/build_real_mesh_blend.py": "4e4d9c6dee11c2cd39bd833d71afe497af771978",
+        "blender_scripts/real_mesh_cleanup.py": "ea00a83388fcf55a6a5a261b33f48828a2edcba8",
+        "blender_scripts/real_mesh_parts.py": "b48ec06b85db0d0a0691c4b3b2f654369fd4bcfd",
+        "tests/test_isolate.py": "6d7c5d0a13acf60a3cd8bf1c4640b0d82b155612",
+        "tests/test_part_split.py": "e6735871333d37dd08e03dbc433e5414a54ecb6b"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T17:29:40.951Z"
     }
   ],
   "activity": [
@@ -792,6 +826,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T17:25:56.806Z"
+    },
+    {
+      "activityId": "3263f8a2-613b-431e-bc67-780fc17ae510",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T17:29:40.951Z"
     }
   ]
 }
