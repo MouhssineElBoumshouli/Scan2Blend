@@ -3,8 +3,23 @@
   "login": "Yassine-Benchekroun",
   "displayName": "Yassine-Benchekroun",
   "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
-  "lastSyncAt": "2026-12-18T00:07:34.270Z",
-  "claims": [],
+  "lastSyncAt": "2026-12-18T00:15:06.541Z",
+  "claims": [
+    {
+      "claimId": "d3a62848-0901-4ffd-8227-eab871e39567",
+      "thread": {
+        "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
+        "threadId": "732c1cf1-b9f0-49f3-a7ee-13ee1949988c"
+      },
+      "paths": [
+        "hi.txt"
+      ],
+      "note": "Add hi.txt containing hi",
+      "branch": "elbo/add-hi-text-file",
+      "claimedAt": "2026-12-18T00:15:06.540Z",
+      "releasedAt": null
+    }
+  ],
   "tasks": [],
   "notes": [],
   "activity": [
@@ -14,6 +29,16 @@
       "summary": "Yassine-Benchekroun joined the team.",
       "thread": null,
       "createdAt": "2026-12-18T00:07:34.270Z"
+    },
+    {
+      "activityId": "95d84c66-5922-4daf-b605-329895357f85",
+      "kind": "claim.added",
+      "summary": "Yassine-Benchekroun claimed hi.txt.",
+      "thread": {
+        "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
+        "threadId": "732c1cf1-b9f0-49f3-a7ee-13ee1949988c"
+      },
+      "createdAt": "2026-12-18T00:15:06.540Z"
     }
   ]
 }
