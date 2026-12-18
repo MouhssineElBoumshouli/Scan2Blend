@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T16:44:33.244Z",
+  "lastSyncAt": "2026-12-18T16:46:11.230Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -130,6 +130,23 @@
       ],
       "note": "Fix object isolation when a small object is scanned in a whole room (bottle vs bed)",
       "claimedAt": "2026-12-18T16:44:01.644Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "65a462e6-f546-4d43-b86a-8b3af8102e4a",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "src/scan2blend/isolate.py",
+        "scripts/edit_real_scan.py",
+        "blender_scripts/build_real_mesh_blend.py",
+        "blender_scripts/real_mesh_cleanup.py",
+        "tests/test_isolate.py"
+      ],
+      "note": "Same task: also cut the base straight and close it, fix preview framing",
+      "claimedAt": "2026-12-18T16:46:11.230Z",
       "releasedAt": null
     }
   ],
@@ -662,6 +679,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T16:44:33.244Z"
+    },
+    {
+      "activityId": "d76379ca-0dc9-4a64-88b2-ee266cc1a931",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed src/scan2blend/isolate.py, scripts/edit_real_scan.py, blender_scripts/build_real_mesh_blend.py and 2 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T16:46:11.230Z"
     }
   ]
 }
