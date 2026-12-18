@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T18:16:49.912Z",
+  "lastSyncAt": "2026-12-18T22:48:06.841Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -231,6 +231,29 @@
       ],
       "note": "Redesign the app's interface and package it as a Windows installer with its own window",
       "claimedAt": "2026-12-18T17:52:40.800Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "31b9a234-3316-4ce1-b510-bfa8dc32a995",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "app/static/index.html",
+        "app/static/js/studio.js",
+        "app/static/css/studio.css",
+        "app/static/css/base.css",
+        "app/desktop.py",
+        "app/results.py",
+        "app/server.py",
+        "app/jobs.py",
+        "tests/test_app_jobs.py",
+        "packaging/installer.iss",
+        "README.md"
+      ],
+      "note": "Add an Export button under Open in Blender that saves the .blend file",
+      "claimedAt": "2026-12-18T22:48:06.841Z",
       "releasedAt": null
     }
   ],
@@ -1028,6 +1051,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T18:15:25.513Z"
+    },
+    {
+      "activityId": "92234e9a-d078-49b9-a4aa-61c8f0ad3294",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed app/static/index.html, app/static/js/studio.js, app/static/css/studio.css and 8 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T22:48:06.841Z"
     }
   ]
 }
