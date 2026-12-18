@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-18T23:35:00.254Z",
+  "lastSyncAt": "2026-12-18T23:42:47.203Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -881,6 +881,42 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T23:29:41.660Z"
+    },
+    {
+      "handoffId": "f7e61f89-8e44-4d6d-a570-1ae54f555cc2",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Added an Update button: the app asks GitHub for a newer release, downloads the installer, checks its sha256, installs and reopens. Version lives in app/updates.py; build.ps1 passes it to the installer. Tested start to finish with a local release and a separate test install, including a tampered file.",
+      "left": "Not committed or pushed. The button only works once releases are public. Mouhssine wants the project public; Yassine must first agree, because their personal email is in their commits. Then publish v1.2.0 and test against real GitHub.",
+      "risks": null,
+      "files": [
+        "app/updates.py",
+        "app/server.py",
+        "app/static/js/update.js",
+        "app/static/js/main.js",
+        "app/static/index.html",
+        "packaging/installer.iss",
+        "packaging/build.ps1",
+        "tests/test_updates.py",
+        "README.md"
+      ],
+      "commit": "d4b04d1c10c6c6379a6e86a9e82beb615dd7a7a0",
+      "fileHashes": {
+        "app/updates.py": "a086e9e0c49105e5c507dfb7a407e97712a305ce",
+        "app/server.py": "75bfdc073253b5eb8d9a6ba840070cd264ae9ad7",
+        "app/static/js/update.js": "9c8816e06f68897b509687302791b6d1ed0d7426",
+        "app/static/js/main.js": "a770fd3e08656027f13ab8a40a4bd05e9cf5646b",
+        "app/static/index.html": "51b0f6a489d99177bb8978888181974a4d486c6c",
+        "packaging/installer.iss": "a25beab3e380f3b5461b039cd1dd671c6f56820c",
+        "packaging/build.ps1": "fabf58a96a8daa3d4eb718470d3ef7c3f4d6d5d7",
+        "tests/test_updates.py": "6b746cb3d2ac7bb3690aa5b876a19b3691494ad9",
+        "README.md": "de3a0f2f09f6dc0613449d2a70a9719ab6394819"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-18T23:42:47.203Z"
     }
   ],
   "activity": [
@@ -1210,6 +1246,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-18T23:35:00.253Z"
+    },
+    {
+      "activityId": "eaf59140-7e22-4cf3-865e-83ccf34a06d2",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-18T23:42:47.203Z"
     }
   ]
 }
