@@ -201,7 +201,7 @@ def build_sculta_artifacts(
     strict: bool = True,
 ) -> CompiledAssemblyArtifacts:
     """Compile an AssemblySpec with Sculta and export GLB, optional STEP/PNG, and part meshes."""
-    out = Path(out_dir)
+    out = Path(out_dir).resolve()
     out.mkdir(parents=True, exist_ok=True)
 
     script = compile_to_sculta_pipe(spec)
@@ -225,6 +225,7 @@ def build_sculta_artifacts(
         scene=True,
         strict=strict,
         unit=spec.units,
+        cwd=out,
     )
     if res.returncode != 0:
         raise RuntimeError(
