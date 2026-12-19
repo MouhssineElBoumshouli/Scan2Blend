@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T00:32:10.259Z",
+  "lastSyncAt": "2026-12-19T00:52:08.811Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -932,6 +932,28 @@
       },
       "automatic": true,
       "createdAt": "2026-12-18T23:43:00.606Z"
+    },
+    {
+      "handoffId": "cb5ccd48-b3bf-4417-b41d-9d9a5bcb419f",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Wrote the science report (report/Scan2Blend_Report.docx and .pdf, kept off Git because it holds student numbers) and the tests behind it in scripts/report/ (steps 1 to 8). Test numbers are in report/results/. Main results: the three CNNs are nearly equal on computer-made objects; on six real scans the 3D CNN plus crease check gets 6/6 part counts, the CNN alone 0/6.",
+      "left": "Both authors must check the contributions and AI sections and put the text in their own words. Test on new scans made after the settings were fixed. Commit and push scripts/report and report/results (not done; needs approval). Slides.",
+      "risks": "Do not commit report/*.docx or .pdf: the repo is public. The six real scans were also used to tune the crease check.",
+      "files": [
+        "scripts/report",
+        "report/results",
+        ".gitignore"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        ".gitignore": "3b0595c24f374abc9c9068e2a5ef676f7db1ca9b"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T00:52:08.811Z"
     }
   ],
   "activity": [
@@ -1281,6 +1303,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T00:32:10.259Z"
+    },
+    {
+      "activityId": "0108c84d-2e1a-4d80-8715-100eda990a62",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T00:52:08.811Z"
     }
   ]
 }
