@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T15:18:30.833Z",
+  "lastSyncAt": "2026-12-19T15:33:05.038Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1142,6 +1142,28 @@
       },
       "automatic": true,
       "createdAt": "2026-12-19T15:18:30.833Z"
+    },
+    {
+      "handoffId": "ac5afd43-11f9-4e6a-8866-19d8d68c8ddf",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Rewrote the whole speaker script in a casual, more explanatory voice (about 17 minutes). Added a PowerPoint version with the same animations as video and the script in the notes. Fixed a leftover colour strip after scene changes and a handle running off the edge.",
+      "left": "Practise aloud and time it. Try the PowerPoint file on the laptop used in class.",
+      "risks": "The PowerPoint file is 217 MB, too large for GitHub's 100 MB limit. Nothing is committed.",
+      "files": [
+        "presentation/Scan2Blend_Presentation.html",
+        "presentation/Scan2Blend_Presentation.pptx",
+        "presentation/Scan2Blend_Presentation_script.md",
+        "presentation/HOW_TO_PRESENT.txt",
+        "presentation/source"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": null,
+      "automatic": false,
+      "createdAt": "2026-12-19T15:33:05.038Z"
     }
   ],
   "activity": [
@@ -1601,6 +1623,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T15:07:18.832Z"
+    },
+    {
+      "activityId": "5f946033-47c2-469f-a0c7-37731c2193fa",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T15:33:05.038Z"
     }
   ]
 }
