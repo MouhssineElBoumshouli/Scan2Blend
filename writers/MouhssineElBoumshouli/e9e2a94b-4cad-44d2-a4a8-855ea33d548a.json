@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T02:02:37.199Z",
+  "lastSyncAt": "2026-12-19T02:02:44.176Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -930,6 +930,31 @@
       "createdAt": "2026-12-19T01:49:35.356Z"
     },
     {
+      "handoffId": "c77d5a3e-f39c-4177-a099-2548347cff28",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Rewrote the LaTeX report in a formal academic style: research questions, equations, algorithm, statistical tests, validity section, French abstract, acknowledgements, redrawn figures. 42 pages. Results unchanged; only paired statistics were added.",
+      "left": "Both authors to read it and check title, acknowledgements, and by-eye part counts of the seven independent objects. Slides still to do.",
+      "risks": "Repo is public: do not commit report/ (student numbers) or \"3 objects/\".",
+      "files": [
+        "report/Scan2Blend_Report.pdf",
+        "report/latex",
+        "scripts/report/6_figures.py",
+        "scripts/report/7_numbers.py"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "report/Scan2Blend_Report.pdf": "25c7d894875d4d2e9b0baa555df6148b0213ddb5",
+        "scripts/report/6_figures.py": "49f6c90d948a2145a13fa194088bad6aa7a7f1e0",
+        "scripts/report/7_numbers.py": "22f9d9d66830352e25aaec46c095c90cdbfed66d"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T02:02:37.199Z"
+    },
+    {
       "handoffId": "3164a198-ad80-4c95-9536-09c3594200d6",
       "thread": {
         "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
@@ -940,22 +965,22 @@
       "left": null,
       "risks": null,
       "files": [
+        "scripts/report/6_figures.py",
+        "scripts/report/7_numbers.py",
+        "scripts/report/panel.html",
+        "scripts/report/panel.mjs",
         "report/results/new_scans_by_eye.json",
         "report/results/new_scans_expected.json",
         "report/results/new_scans.json",
         "scripts/report/4_real_scans.py",
         "scripts/report/5_real_scans_2d.py",
         "scripts/report/5b_new_scans.py",
-        "scripts/report/6_figures.py",
-        "scripts/report/7_numbers.py",
         "scripts/report/drawing.py",
         "report/results/real_scans.json",
         "scripts/report/7_document.js",
         "scripts/report/8_finish.ps1",
         "scripts/report/content.js",
         "scripts/report/docx_parts.js",
-        "scripts/report/panel.html",
-        "scripts/report/panel.mjs",
         "scripts/report/render_edit.py",
         "scripts/report/render_scans.py",
         ".gitignore",
@@ -993,22 +1018,22 @@
       ],
       "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
       "fileHashes": {
+        "scripts/report/6_figures.py": "49f6c90d948a2145a13fa194088bad6aa7a7f1e0",
+        "scripts/report/7_numbers.py": "22f9d9d66830352e25aaec46c095c90cdbfed66d",
+        "scripts/report/panel.html": null,
+        "scripts/report/panel.mjs": null,
         "report/results/new_scans_by_eye.json": "7356b49d42cc22f09b142e2b3f38e810153f30f3",
         "report/results/new_scans_expected.json": "d0ebb9a7ccc9f6601929b935f2c35964babd0f7b",
         "report/results/new_scans.json": "e3e49904263fac34941371b532fa05c1e13ddae4",
         "scripts/report/4_real_scans.py": "0d8d788d92fa168a1b47599e454d435b5d9a441c",
         "scripts/report/5_real_scans_2d.py": "3cbf1e92ca6f36e81b0004404ff05fb268524028",
         "scripts/report/5b_new_scans.py": "488cbfab2f6b01412023da768d3e496b41bb8a3f",
-        "scripts/report/6_figures.py": "1b1ec2b6589855a5564a83ced2ade436ca9d03f1",
-        "scripts/report/7_numbers.py": "4b269efe7b329b8fcf562b4e7c7818e94be7c8e0",
         "scripts/report/drawing.py": "01d1967fd5036fcbbd128955c89c4a376ab5f638",
         "report/results/real_scans.json": "030b4b05d4c3ca5a2eb77048241d49c6eeb99b0a",
         "scripts/report/7_document.js": null,
         "scripts/report/8_finish.ps1": null,
         "scripts/report/content.js": null,
         "scripts/report/docx_parts.js": null,
-        "scripts/report/panel.html": "22ff7fcdb6878d959e1381ee79200fb52ca9faa1",
-        "scripts/report/panel.mjs": "a27a5ab2b4c6c27b891d2d5a4053f603b58dc723",
         "scripts/report/render_edit.py": null,
         "scripts/report/render_scans.py": "ff6a6d3c8cb53484dc6486fc21c8d27300ede634",
         ".gitignore": "3b0595c24f374abc9c9068e2a5ef676f7db1ca9b",
@@ -1045,32 +1070,7 @@
         "app/static/js/gallery.js": "4fa5bbbc3dfd9cb8f6011b258acff0dff6683ba3"
       },
       "automatic": true,
-      "createdAt": "2026-12-19T01:49:43.826Z"
-    },
-    {
-      "handoffId": "c77d5a3e-f39c-4177-a099-2548347cff28",
-      "thread": {
-        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
-      },
-      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
-      "changed": "Rewrote the LaTeX report in a formal academic style: research questions, equations, algorithm, statistical tests, validity section, French abstract, acknowledgements, redrawn figures. 42 pages. Results unchanged; only paired statistics were added.",
-      "left": "Both authors to read it and check title, acknowledgements, and by-eye part counts of the seven independent objects. Slides still to do.",
-      "risks": "Repo is public: do not commit report/ (student numbers) or \"3 objects/\".",
-      "files": [
-        "report/Scan2Blend_Report.pdf",
-        "report/latex",
-        "scripts/report/6_figures.py",
-        "scripts/report/7_numbers.py"
-      ],
-      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
-      "fileHashes": {
-        "report/Scan2Blend_Report.pdf": "25c7d894875d4d2e9b0baa555df6148b0213ddb5",
-        "scripts/report/6_figures.py": "49f6c90d948a2145a13fa194088bad6aa7a7f1e0",
-        "scripts/report/7_numbers.py": "22f9d9d66830352e25aaec46c095c90cdbfed66d"
-      },
-      "automatic": false,
-      "createdAt": "2026-12-19T02:02:37.199Z"
+      "createdAt": "2026-12-19T02:02:44.176Z"
     }
   ],
   "activity": [
