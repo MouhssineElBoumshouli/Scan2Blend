@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T02:03:58.363Z",
+  "lastSyncAt": "2026-12-19T02:31:14.538Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1100,6 +1100,31 @@
       "fileHashes": null,
       "automatic": false,
       "createdAt": "2026-12-19T02:03:56.838Z"
+    },
+    {
+      "handoffId": "c9a977c7-2e05-4684-99e3-7130e5645e8a",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Made the class presentation: one offline HTML file (16 scenes, about 12 minutes, two speakers), speaker script, contact sheet and how-to guide. Built from the project's real scans and network results.",
+      "left": "Practise aloud together; try it on the classroom projector. To change words, edit presentation/source/src/content.js and run build.py there.",
+      "risks": "Not committed and not on GitHub. Music was not listened to and is off by default.",
+      "files": [
+        "presentation/Scan2Blend_Presentation.html",
+        "presentation/Scan2Blend_Presentation_script.md",
+        "presentation/HOW_TO_PRESENT.txt",
+        "presentation/source"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "presentation/Scan2Blend_Presentation.html": "361c0fcec0ba8eb7a992781f56fddbe15e674a7e",
+        "presentation/Scan2Blend_Presentation_script.md": "98f7358da484b3ad7152335fa0e84d213a3f45bd",
+        "presentation/HOW_TO_PRESENT.txt": "89c29a7b5b0e7858c7c4806748abe4bee53c1e18"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T02:31:14.538Z"
     }
   ],
   "activity": [
@@ -1539,6 +1564,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T02:03:58.363Z"
+    },
+    {
+      "activityId": "357f5426-f4f1-4a55-a8d6-7da1897d4f94",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T02:31:14.538Z"
     }
   ]
 }
