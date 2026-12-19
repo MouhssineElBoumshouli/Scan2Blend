@@ -3,7 +3,7 @@
   "login": "Yassine-Benchekroun",
   "displayName": "Yassine-Benchekroun",
   "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
-  "lastSyncAt": "2026-12-19T00:45:40.156Z",
+  "lastSyncAt": "2026-12-19T00:52:43.125Z",
   "claims": [
     {
       "claimId": "d3a62848-0901-4ffd-8227-eab871e39567",
@@ -23,7 +23,7 @@
         "draft": false,
         "checks": null,
         "mergeable": true,
-        "approved": false,
+        "approved": true,
         "size": 17980
       },
       "claimedAt": "2026-12-18T00:15:06.540Z",
@@ -50,7 +50,7 @@
         "draft": false,
         "checks": null,
         "mergeable": true,
-        "approved": false,
+        "approved": true,
         "size": 17980
       },
       "claimedAt": "2026-12-18T23:27:17.037Z",
