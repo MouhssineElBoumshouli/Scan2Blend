@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T02:31:22.935Z",
+  "lastSyncAt": "2026-12-19T15:07:18.832Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -370,6 +370,23 @@
       ],
       "note": "Class presentation of the project",
       "claimedAt": "2026-12-19T02:03:58.363Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "e2d1cff7-e7b0-42a7-803c-9b961656066a",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "presentation/Scan2Blend_Presentation.html",
+        "presentation/Scan2Blend_Presentation_script.md",
+        "presentation/Scan2Blend_Presentation.pptx",
+        "presentation/HOW_TO_PRESENT.txt",
+        "presentation/source"
+      ],
+      "note": "Rewrite the speaker script in a casual voice and add a PowerPoint version",
+      "claimedAt": "2026-12-19T15:07:18.832Z",
       "releasedAt": null
     }
   ],
@@ -1574,6 +1591,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T02:31:14.538Z"
+    },
+    {
+      "activityId": "a29557ec-e1b3-4b9e-b477-70603496e6a1",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed presentation/Scan2Blend_Presentation.html, presentation/Scan2Blend_Presentation_script.md, presentation/Scan2Blend_Presentation.pptx and 2 more.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T15:07:18.832Z"
     }
   ]
 }
