@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scan2Blend</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/gallery.css">
+<link rel="stylesheet" href="/css/studio.css">
+<script type="importmap">{"imports": {"three": "/vendor/three/three.module.min.js"}}</script>
+<script type="module" src="/js/main.js"></script>
+</head>
+<body>
+
+<div id="notice" class="notice" role="alert" hidden>
+  <span></span>
+  <button id="notice-action" class="button text" hidden></button>
+</div>
+
+<main id="gallery" class="gallery" hidden>
+  <header>
+    <img src="/logo.svg" alt="" width="40" height="40">
+    <span class="wordmark">Scan2Blend</span>
+    <button id="update" class="button filled" hidden></button>
+    <button id="help-open" class="button text">How it works</button>
+  </header>
+  <section class="intro">
+    <h1>Scan it.<br>Take it apart.<br>Make it yours.</h1>
+    <div>
+      <p>Drop in a 3D scan from your phone. A neural network finds its parts, and each one opens in Blender ready to edit.</p>
+      <label class="button filled large">
+        <input id="file" type="file" accept=".glb,.zip">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7 9m5-5 5 5M5 20h14"/></svg>
+        Choose a scan
+      </label>
+      <small>or drop a .glb file anywhere (or a .zip with one inside)</small>
+    </div>
+  </section>
+  <section id="shelf" class="shelf" aria-label="Your objects"></section>
+</main>
+
+<main id="studio" class="studio" hidden>
+  <canvas id="canvas" aria-label="3D view. Drag to turn, scroll to zoom."></canvas>
+
+  <header>
+    <button id="back" class="button icon" aria-label="Back to your objects">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m0 0 7-7m-7 7 7 7"/></svg>
+    </button>
+    <input id="title" aria-label="Object name" maxlength="60" spellcheck="false" autocomplete="off">
+    <div id="take-away" hidden>
+      <button id="blender" class="button filled">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6m0-6-9 9M18 14v6H4V6h6"/></svg>
+        Open in Blender
+      </button>
+      <a id="export" class="button tonal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M5 20h14"/></svg>
+        Export .blend
+      </a>
+    </div>
+  </header>
+
+  <section id="working" class="card working" aria-live="polite" hidden>
+    <h2></h2>
+    <div class="bar"></div>
+    <ol></ol>
+  </section>
+
+  <section id="info" class="card info" aria-live="polite" hidden>
+    <h2></h2>
+    <p></p>
+    <div id="colour-by" class="segments small" role="radiogroup" aria-label="Colour by" hidden>
+      <label><input type="radio" name="colour" value="regions" checked><span>Parts it suggests</span></label>
+      <label><input type="radio" name="colour" value="shapes"><span>Shapes it sees</span></label>
+    </div>
+    <ul id="legend" hidden></ul>
+    <div id="part-controls" hidden>
+      <label class="slider">Pull apart<input id="pull" type="range" min="0" max="1" step="0.005" value="0"></label>
+      <label class="switch">Colour each part<input id="tint" type="checkbox" role="switch"></label>
+    </div>
+  </section>
+
+  <nav id="steps" class="segments" role="radiogroup" aria-label="Step">
+    <label><input type="radio" name="step" value="scan"><span>Your scan</span></label>
+    <label><input type="radio" name="step" value="cnn"><span>What the CNN sees</span></label>
+    <label><input type="radio" name="step" value="parts"><span>Separate parts</span></label>
+  </nav>
+</main>
+
+<div id="dropzone" class="dropzone" hidden><strong>Drop it here</strong></div>
+
+<dialog id="help">
+  <h2>How it works</h2>
+  <ol>
+    <li><strong>Find the object.</strong> The floor, table and furniture around it are removed.</li>
+    <li><strong>Ask the CNN.</strong> A 3D neural network, trained on 2,000 computer-made objects, looks at the scan as a 64 × 64 × 64 grid. It suggests which areas belong together and names the basic shapes.</li>
+    <li><strong>Check each suggestion.</strong> Real parts meet at a crease, like a lid on a jar. A suggestion with no crease around it is dropped.</li>
+    <li><strong>Build the Blender file.</strong> Every part keeps its photo texture and becomes its own object.</li>
+  </ol>
+  <h3>Then, in Blender</h3>
+  <ul>
+    <li><strong>Move a part:</strong> click it, press G, move the mouse, click again.</li>
+    <li><strong>Reshape it:</strong> its sliders are on the right, under the wrench icon. Change <em>Factor</em> for Taper, Stretch and Smooth, or <em>Angle</em> for Twist.</li>
+    <li><strong>Undo:</strong> press Ctrl and Z.</li>
+  </ul>
+  <form method="dialog"><button class="button filled">Got it</button></form>
+</dialog>
+
+<dialog id="confirm">
+  <h2></h2>
+  <p>This removes it from Scan2Blend, with its Blender file. It cannot be undone.</p>
+  <form method="dialog">
+    <button class="button text" value="no">Keep it</button>
+    <button class="button filled" value="yes">Delete</button>
+  </form>
+</dialog>
+
+</body>
+</html>
