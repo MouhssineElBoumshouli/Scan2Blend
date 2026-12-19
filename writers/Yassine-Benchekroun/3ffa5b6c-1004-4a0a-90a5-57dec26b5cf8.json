@@ -3,7 +3,7 @@
   "login": "Yassine-Benchekroun",
   "displayName": "Yassine-Benchekroun",
   "environmentId": "3ffa5b6c-1004-4a0a-90a5-57dec26b5cf8",
-  "lastSyncAt": "2026-12-19T00:52:43.125Z",
+  "lastSyncAt": "2026-12-19T00:53:43.640Z",
   "claims": [
     {
       "claimId": "d3a62848-0901-4ffd-8227-eab871e39567",
@@ -18,13 +18,13 @@
       "branch": "elbo/add-hi-text-file",
       "pushedCommit": "deac96d358ec7730ae53091abc0f0a637e22ad62",
       "pullRequest": {
-        "number": 2,
+        "number": 1,
         "state": "open",
         "draft": false,
         "checks": null,
         "mergeable": true,
-        "approved": true,
-        "size": 17980
+        "approved": false,
+        "size": 1
       },
       "claimedAt": "2026-12-18T00:15:06.540Z",
       "releasedAt": null
@@ -45,13 +45,13 @@
       "branch": "elbo/add-hi-text-file",
       "pushedCommit": "deac96d358ec7730ae53091abc0f0a637e22ad62",
       "pullRequest": {
-        "number": 2,
+        "number": 1,
         "state": "open",
         "draft": false,
         "checks": null,
         "mergeable": true,
-        "approved": true,
-        "size": 17980
+        "approved": false,
+        "size": 1
       },
       "claimedAt": "2026-12-18T23:27:17.037Z",
       "releasedAt": null
