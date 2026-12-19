@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T01:52:07.551Z",
+  "lastSyncAt": "2026-12-19T02:02:37.199Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1046,6 +1046,31 @@
       },
       "automatic": true,
       "createdAt": "2026-12-19T01:49:43.826Z"
+    },
+    {
+      "handoffId": "c77d5a3e-f39c-4177-a099-2548347cff28",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Rewrote the LaTeX report in a formal academic style: research questions, equations, algorithm, statistical tests, validity section, French abstract, acknowledgements, redrawn figures. 42 pages. Results unchanged; only paired statistics were added.",
+      "left": "Both authors to read it and check title, acknowledgements, and by-eye part counts of the seven independent objects. Slides still to do.",
+      "risks": "Repo is public: do not commit report/ (student numbers) or \"3 objects/\".",
+      "files": [
+        "report/Scan2Blend_Report.pdf",
+        "report/latex",
+        "scripts/report/6_figures.py",
+        "scripts/report/7_numbers.py"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "report/Scan2Blend_Report.pdf": "25c7d894875d4d2e9b0baa555df6148b0213ddb5",
+        "scripts/report/6_figures.py": "49f6c90d948a2145a13fa194088bad6aa7a7f1e0",
+        "scripts/report/7_numbers.py": "22f9d9d66830352e25aaec46c095c90cdbfed66d"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T02:02:37.199Z"
     }
   ],
   "activity": [
@@ -1455,6 +1480,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T01:52:07.551Z"
+    },
+    {
+      "activityId": "fe823c76-d067-4d27-ac7e-50aab5c69ef5",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T02:02:37.199Z"
     }
   ]
 }
