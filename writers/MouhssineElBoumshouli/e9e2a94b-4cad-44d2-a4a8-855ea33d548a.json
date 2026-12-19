@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T01:18:10.246Z",
+  "lastSyncAt": "2026-12-19T01:18:18.091Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -852,6 +852,30 @@
       "createdAt": "2026-12-19T00:52:08.811Z"
     },
     {
+      "handoffId": "44fdfdab-f669-4aea-9362-91806b618962",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Report rewritten in LaTeX (report/latex), 31 pages, final PDF at report/Scan2Blend_Report.pdf. Every chapter starts on a new page, figures use the wooden tray, cover rebuilt from real results. Old Word version and its scripts removed. Test and figure scripts are in scripts/report. Nothing committed.",
+      "left": "Test on new scans, slides, decide whether to upload scripts/report and report/results.",
+      "risks": "The repository is public: do not commit the report (student numbers) or \"3 objects/\".",
+      "files": [
+        "report/latex/Scan2Blend_Report.tex",
+        "scripts/report/7_numbers.py",
+        ".gitignore"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "report/latex/Scan2Blend_Report.tex": "b40dd4a6a92d66842771f8ac2b6ffcdee77dc3c3",
+        "scripts/report/7_numbers.py": "59da0ee314605fd770e5e7eeefe2f3cbb11225b7",
+        ".gitignore": "3b0595c24f374abc9c9068e2a5ef676f7db1ca9b"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T01:18:10.246Z"
+    },
+    {
       "handoffId": "3164a198-ad80-4c95-9536-09c3594200d6",
       "thread": {
         "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
@@ -862,25 +886,29 @@
       "left": null,
       "risks": null,
       "files": [
+        "report/results/real_scans.json",
+        "scripts/report/4_real_scans.py",
+        "scripts/report/6_figures.py",
+        "scripts/report/7_document.js",
+        "scripts/report/7_numbers.py",
+        "scripts/report/8_finish.ps1",
+        "scripts/report/content.js",
+        "scripts/report/docx_parts.js",
+        "scripts/report/panel.html",
+        "scripts/report/panel.mjs",
+        "scripts/report/render_edit.py",
+        "scripts/report/render_scans.py",
         ".gitignore",
         "report/results/parts.json",
         "report/results/real_scans_2d.json",
-        "report/results/real_scans.json",
         "report/results/shapes.json",
         "report/results/truth.json",
         "scripts/report/1_truth.py",
         "scripts/report/2_predict.py",
         "scripts/report/3_parts.py",
-        "scripts/report/4_real_scans.py",
         "scripts/report/5_real_scans_2d.py",
-        "scripts/report/6_figures.py",
-        "scripts/report/7_document.js",
-        "scripts/report/8_finish.ps1",
-        "scripts/report/content.js",
-        "scripts/report/docx_parts.js",
         "scripts/report/drawing.py",
         "scripts/report/metrics.py",
-        "scripts/report/render_edit.py",
         "app/server.py",
         "app/static/index.html",
         "app/static/js/main.js",
@@ -907,33 +935,33 @@
         "app/static/js/viewer.js",
         "app/static/logo.svg",
         "app/static/main.js",
-        "app/static/style.css",
-        "app/static/vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2",
-        "app/static/vendor/fonts/LICENSE-bricolage.txt",
-        "app/static/vendor/fonts/LICENSE-onest.txt",
-        "app/static/vendor/fonts/onest-latin-wght-normal.woff2"
+        "app/static/style.css"
       ],
       "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
       "fileHashes": {
+        "report/results/real_scans.json": "030b4b05d4c3ca5a2eb77048241d49c6eeb99b0a",
+        "scripts/report/4_real_scans.py": "8ba35a0271336a3a17c308121f7e4fa08c09a842",
+        "scripts/report/6_figures.py": "36a042b22d5132adcccdf9e4d2223c9db0bbf295",
+        "scripts/report/7_document.js": null,
+        "scripts/report/7_numbers.py": "59da0ee314605fd770e5e7eeefe2f3cbb11225b7",
+        "scripts/report/8_finish.ps1": null,
+        "scripts/report/content.js": null,
+        "scripts/report/docx_parts.js": null,
+        "scripts/report/panel.html": "22ff7fcdb6878d959e1381ee79200fb52ca9faa1",
+        "scripts/report/panel.mjs": "a27a5ab2b4c6c27b891d2d5a4053f603b58dc723",
+        "scripts/report/render_edit.py": null,
+        "scripts/report/render_scans.py": "ff6a6d3c8cb53484dc6486fc21c8d27300ede634",
         ".gitignore": "3b0595c24f374abc9c9068e2a5ef676f7db1ca9b",
         "report/results/parts.json": "fecb0faffd59acf94ae365b44695ffb958fc6fa2",
         "report/results/real_scans_2d.json": "89627459fb020a3ae3b7fadde1004a0b91f2a213",
-        "report/results/real_scans.json": "b98d361801bbf055a222265b728c4799e847b2e0",
         "report/results/shapes.json": "5ac817fb6e5f21899f17b55fa9bab77cb1b15652",
         "report/results/truth.json": "0633dbae3962060678b8db975258eccbb3ae9361",
         "scripts/report/1_truth.py": "d53f388a3ac43397084bb34510de6d27fd2f8e1a",
         "scripts/report/2_predict.py": "4615f478aca1d4b0d5d61d1d7e3bf39dfb487eb3",
         "scripts/report/3_parts.py": "6dab9ad0623d7af7b39c4ded35aaca2b144a9897",
-        "scripts/report/4_real_scans.py": "25ced74a48123ffa75ed0abb8c7d348bd1f59ed1",
         "scripts/report/5_real_scans_2d.py": "a6a95dc27aa475fceea8ac3879b491433ff053e1",
-        "scripts/report/6_figures.py": "e288f698bbca81e940dae1a015c88b9a7a7cfe4b",
-        "scripts/report/7_document.js": "73d7e56a12d5a7f0f1087e91c6c760eec5501ecc",
-        "scripts/report/8_finish.ps1": "89f654b15ef74d1f57ce444cd2ea45939bf5d196",
-        "scripts/report/content.js": "759f0c4a0e56867551cfd6f70fc9632705869e51",
-        "scripts/report/docx_parts.js": "d1bab9dbf93ce3257f6c9e0111669e91da9cd4e2",
         "scripts/report/drawing.py": "d3063869125d7d5915f4d01c44884303a3b1bab0",
         "scripts/report/metrics.py": "daa439084e37b909fbe5e85e3f04a12224164910",
-        "scripts/report/render_edit.py": "fa2668946e25611da6372844d170da8e0c4ea4c5",
         "app/server.py": "75bfdc073253b5eb8d9a6ba840070cd264ae9ad7",
         "app/static/index.html": "51b0f6a489d99177bb8978888181974a4d486c6c",
         "app/static/js/main.js": "a770fd3e08656027f13ab8a40a4bd05e9cf5646b",
@@ -960,38 +988,10 @@
         "app/static/js/viewer.js": "6343e3de44378e67d99cb105b9755300fe9551d1",
         "app/static/logo.svg": "907b449642c4193a76a4ed3b06588a7264bd48f2",
         "app/static/main.js": null,
-        "app/static/style.css": null,
-        "app/static/vendor/fonts/bricolage-grotesque-latin-wght-normal.woff2": "cc00c6e9bb4cec457ccf77f41d6be28887879f68",
-        "app/static/vendor/fonts/LICENSE-bricolage.txt": "49135ef7afae97fd0746177f0975d23c125f5637",
-        "app/static/vendor/fonts/LICENSE-onest.txt": "1d466e3f634bcf2ccc12551e863883efe5ca1877",
-        "app/static/vendor/fonts/onest-latin-wght-normal.woff2": "bd5ac33465262fc8a62437e2417948574cdbf53b"
+        "app/static/style.css": null
       },
       "automatic": true,
-      "createdAt": "2026-12-19T00:52:19.225Z"
-    },
-    {
-      "handoffId": "44fdfdab-f669-4aea-9362-91806b618962",
-      "thread": {
-        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
-      },
-      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
-      "changed": "Report rewritten in LaTeX (report/latex), 31 pages, final PDF at report/Scan2Blend_Report.pdf. Every chapter starts on a new page, figures use the wooden tray, cover rebuilt from real results. Old Word version and its scripts removed. Test and figure scripts are in scripts/report. Nothing committed.",
-      "left": "Test on new scans, slides, decide whether to upload scripts/report and report/results.",
-      "risks": "The repository is public: do not commit the report (student numbers) or \"3 objects/\".",
-      "files": [
-        "report/latex/Scan2Blend_Report.tex",
-        "scripts/report/7_numbers.py",
-        ".gitignore"
-      ],
-      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
-      "fileHashes": {
-        "report/latex/Scan2Blend_Report.tex": "b40dd4a6a92d66842771f8ac2b6ffcdee77dc3c3",
-        "scripts/report/7_numbers.py": "59da0ee314605fd770e5e7eeefe2f3cbb11225b7",
-        ".gitignore": "3b0595c24f374abc9c9068e2a5ef676f7db1ca9b"
-      },
-      "automatic": false,
-      "createdAt": "2026-12-19T01:18:10.246Z"
+      "createdAt": "2026-12-19T01:18:18.091Z"
     }
   ],
   "activity": [
