@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T01:41:06.093Z",
+  "lastSyncAt": "2026-12-19T01:49:35.356Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1006,6 +1006,32 @@
       },
       "automatic": true,
       "createdAt": "2026-12-19T01:18:18.091Z"
+    },
+    {
+      "handoffId": "68346df8-a71c-436e-a3d1-e6317e60b7fa",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Tested the unchanged method on 7 downloaded 3D files. Right number of parts on 2 of 7; only the beer mug fully right. Parts separated: 3 of 5 on simple vessels, 2 of 20 on complex objects. Added to the report (sections 3.5, 5.4, 6.7, appendix C with credits); abstract, limits and conclusion changed to match. Expected parts were written down before the run.",
+      "left": "Authors should check the by-eye counts in report/results/new_scans_by_eye.json. Slides. Decide on uploading scripts/report and report/results.",
+      "risks": "If the method is now adjusted on these 7 objects, they stop being an independent test. Do not commit the report (student numbers) to the public repo.",
+      "files": [
+        "scripts/report/5b_new_scans.py",
+        "scripts/report/7_numbers.py",
+        "report/latex/ch6_results.tex",
+        "report/results/new_scans.json"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "scripts/report/5b_new_scans.py": "488cbfab2f6b01412023da768d3e496b41bb8a3f",
+        "scripts/report/7_numbers.py": "4b269efe7b329b8fcf562b4e7c7818e94be7c8e0",
+        "report/latex/ch6_results.tex": "c4b758c1aa73c0a18070db98753a33393723d38e",
+        "report/results/new_scans.json": "e3e49904263fac34941371b532fa05c1e13ddae4"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T01:49:35.356Z"
     }
   ],
   "activity": [
@@ -1395,6 +1421,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T01:41:06.093Z"
+    },
+    {
+      "activityId": "6c3c2008-2084-42cd-86dc-ee7f50089382",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T01:49:35.356Z"
     }
   ]
 }
