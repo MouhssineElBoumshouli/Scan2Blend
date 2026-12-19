@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-19T01:07:34.516Z",
+  "lastSyncAt": "2026-12-19T01:18:10.246Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -968,6 +968,30 @@
       },
       "automatic": true,
       "createdAt": "2026-12-19T00:52:19.225Z"
+    },
+    {
+      "handoffId": "44fdfdab-f669-4aea-9362-91806b618962",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Report rewritten in LaTeX (report/latex), 31 pages, final PDF at report/Scan2Blend_Report.pdf. Every chapter starts on a new page, figures use the wooden tray, cover rebuilt from real results. Old Word version and its scripts removed. Test and figure scripts are in scripts/report. Nothing committed.",
+      "left": "Test on new scans, slides, decide whether to upload scripts/report and report/results.",
+      "risks": "The repository is public: do not commit the report (student numbers) or \"3 objects/\".",
+      "files": [
+        "report/latex/Scan2Blend_Report.tex",
+        "scripts/report/7_numbers.py",
+        ".gitignore"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "report/latex/Scan2Blend_Report.tex": "b40dd4a6a92d66842771f8ac2b6ffcdee77dc3c3",
+        "scripts/report/7_numbers.py": "59da0ee314605fd770e5e7eeefe2f3cbb11225b7",
+        ".gitignore": "3b0595c24f374abc9c9068e2a5ef676f7db1ca9b"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-19T01:18:10.246Z"
     }
   ],
   "activity": [
@@ -1337,6 +1361,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T01:07:34.516Z"
+    },
+    {
+      "activityId": "85d363be-6a3e-467b-a98f-423a483158c2",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-19T01:18:10.246Z"
     }
   ]
 }
