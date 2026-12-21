@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-21T01:08:57.781Z",
+  "lastSyncAt": "2026-12-21T13:37:31.529Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -387,6 +387,20 @@
       ],
       "note": "Rewrite the speaker script in a casual voice and add a PowerPoint version",
       "claimedAt": "2026-12-19T15:07:18.832Z",
+      "releasedAt": null
+    },
+    {
+      "claimId": "501c26e4-20de-43b7-b080-2ba0949da310",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "paths": [
+        "presentation/Scan2Blend_QA_Prep.md",
+        "presentation/Scan2Blend_QA_Prep.pdf"
+      ],
+      "note": "Q&A prep guide for the presentation discussion",
+      "claimedAt": "2026-12-21T13:37:31.528Z",
       "releasedAt": null
     }
   ],
@@ -1673,6 +1687,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-21T01:08:48.945Z"
+    },
+    {
+      "activityId": "60b80b55-2a0c-4b63-843e-f23d7523356f",
+      "kind": "claim.added",
+      "summary": "MouhssineElBoumshouli claimed presentation/Scan2Blend_QA_Prep.md, presentation/Scan2Blend_QA_Prep.pdf.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-21T13:37:31.528Z"
     }
   ]
 }
