@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-20T21:12:13.344Z",
+  "lastSyncAt": "2026-12-21T01:08:48.946Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1164,6 +1164,36 @@
       },
       "automatic": true,
       "createdAt": "2026-12-20T21:12:13.339Z"
+    },
+    {
+      "handoffId": "c20d9ec9-5747-4add-854b-fe106cb957a2",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "The HTML deck now has the new technical script, which asks the class to predict at several points. \"Sixteen numbers\" (scene 7) has a new looping drawing of the pull/push embedding loss. Fixed: the bottom strip left after a wipe, slides half-empty after jump/back, and missing names in the honest scene. Checks pass: full run 61 fps with 0 errors, jump/back on all 42 beats, teleprompter, flow.",
+      "left": "Re-record the PowerPoint from the current HTML; presentation/Scan2Blend_Presentation.pptx is stale (old script). Refresh the contact sheet. Clean source/out and node_modules at delivery.",
+      "risks": "presentation/ must stay uncommitted (public repo).",
+      "files": [
+        "presentation/Scan2Blend_Presentation.html",
+        "presentation/Scan2Blend_Presentation_script.md",
+        "presentation/source/src/scenes1.js",
+        "presentation/source/src/scenes2.js",
+        "presentation/source/src/engine.js",
+        "presentation/source/src/content.js"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "presentation/Scan2Blend_Presentation.html": "f6dfaf14be1bb86bae26c3be09db27e3d16833cf",
+        "presentation/Scan2Blend_Presentation_script.md": "61a2ac0bc362d7b95bd11452a2433c92f08cdc0f",
+        "presentation/source/src/scenes1.js": "11bf64c6354583bae858bc72e753e135d214b9d9",
+        "presentation/source/src/scenes2.js": "2a7782b59f854869b5392292a686a51dbdbbd2c3",
+        "presentation/source/src/engine.js": "b8bd3f3390696faab36afb7b39f56700dbd6a4a7",
+        "presentation/source/src/content.js": "1eb7c1d362132fca16220b5a4651ccd7329c673d"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-21T01:08:48.945Z"
     }
   ],
   "activity": [
@@ -1633,6 +1663,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-19T15:33:05.038Z"
+    },
+    {
+      "activityId": "c46f2352-9e6d-4138-85dd-eee4f346f143",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-21T01:08:48.945Z"
     }
   ]
 }
