@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-21T13:37:31.529Z",
+  "lastSyncAt": "2026-12-21T13:40:00.913Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1208,6 +1208,28 @@
       },
       "automatic": true,
       "createdAt": "2026-12-21T01:08:57.781Z"
+    },
+    {
+      "handoffId": "1d5f2da8-612b-4f91-b29d-245acedb48fe",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Added a Q&A prep guide for the presentation. It has 59 likely professor and student questions, each with a short spoken answer and the person who should answer it. It also has a numbers cheat-sheet, a 30-second pitch, answering tactics and traps to avoid. All numbers come from report/latex.",
+      "left": "Optional: practise the Q&A aloud. The PowerPoint re-record is still pending.",
+      "risks": "presentation/ must stay uncommitted (public repo).",
+      "files": [
+        "presentation/Scan2Blend_QA_Prep.md",
+        "presentation/Scan2Blend_QA_Prep.pdf"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "presentation/Scan2Blend_QA_Prep.md": "3c431f120bee9744da7bb37e4a646e143e95e144",
+        "presentation/Scan2Blend_QA_Prep.pdf": "aac3ee708f741b2ed15255d0b17a159799d3dc10"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-21T13:40:00.913Z"
     }
   ],
   "activity": [
@@ -1697,6 +1719,16 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-21T13:37:31.528Z"
+    },
+    {
+      "activityId": "bb7dbe9c-df64-41bc-8381-a88287b67d1d",
+      "kind": "handoff.written",
+      "summary": "MouhssineElBoumshouli wrote a handoff note.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-21T13:40:00.913Z"
     }
   ]
 }
