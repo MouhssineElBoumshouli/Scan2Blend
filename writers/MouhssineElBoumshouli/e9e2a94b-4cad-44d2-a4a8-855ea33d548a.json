@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-21T13:40:00.913Z",
+  "lastSyncAt": "2026-12-21T13:40:12.218Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -1092,6 +1092,28 @@
       "createdAt": "2026-12-21T01:08:48.945Z"
     },
     {
+      "handoffId": "1d5f2da8-612b-4f91-b29d-245acedb48fe",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
+      "changed": "Added a Q&A prep guide for the presentation. It has 59 likely professor and student questions, each with a short spoken answer and the person who should answer it. It also has a numbers cheat-sheet, a 30-second pitch, answering tactics and traps to avoid. All numbers come from report/latex.",
+      "left": "Optional: practise the Q&A aloud. The PowerPoint re-record is still pending.",
+      "risks": "presentation/ must stay uncommitted (public repo).",
+      "files": [
+        "presentation/Scan2Blend_QA_Prep.md",
+        "presentation/Scan2Blend_QA_Prep.pdf"
+      ],
+      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
+      "fileHashes": {
+        "presentation/Scan2Blend_QA_Prep.md": "3c431f120bee9744da7bb37e4a646e143e95e144",
+        "presentation/Scan2Blend_QA_Prep.pdf": "aac3ee708f741b2ed15255d0b17a159799d3dc10"
+      },
+      "automatic": false,
+      "createdAt": "2026-12-21T13:40:00.913Z"
+    },
+    {
       "handoffId": "3164a198-ad80-4c95-9536-09c3594200d6",
       "thread": {
         "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
@@ -1102,6 +1124,8 @@
       "left": null,
       "risks": null,
       "files": [
+        "presentation/Scan2Blend_QA_Prep.md",
+        "presentation/Scan2Blend_QA_Prep.pdf",
         "presentation/Scan2Blend_Presentation.html",
         "presentation/source/out/0/s00_b0.jpg",
         "presentation/source/out/0/s00_b1.jpg",
@@ -1149,12 +1173,12 @@
         "presentation/source/out/back/s03_b0.jpg",
         "presentation/source/out/back/s03_b1.jpg",
         "presentation/source/out/back/s03_b2.jpg",
-        "presentation/source/out/back/s04_b0.jpg",
-        "presentation/source/out/back/s04_b1.jpg",
-        "presentation/source/out/back/s04_b2.jpg"
+        "presentation/source/out/back/s04_b0.jpg"
       ],
       "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
       "fileHashes": {
+        "presentation/Scan2Blend_QA_Prep.md": "3c431f120bee9744da7bb37e4a646e143e95e144",
+        "presentation/Scan2Blend_QA_Prep.pdf": "aac3ee708f741b2ed15255d0b17a159799d3dc10",
         "presentation/Scan2Blend_Presentation.html": "f6dfaf14be1bb86bae26c3be09db27e3d16833cf",
         "presentation/source/out/0/s00_b0.jpg": null,
         "presentation/source/out/0/s00_b1.jpg": null,
@@ -1202,34 +1226,10 @@
         "presentation/source/out/back/s03_b0.jpg": "00f3633e83d3e329bab90de8839904a43b1cd57b",
         "presentation/source/out/back/s03_b1.jpg": "1dd5c7d850eea4c88011b8cbda471868f023471d",
         "presentation/source/out/back/s03_b2.jpg": "4a6b6e20513840600b236e124b15dfdf7efb1fc2",
-        "presentation/source/out/back/s04_b0.jpg": "df0cb27432b16be236a0bfe6c78725cc8fc95281",
-        "presentation/source/out/back/s04_b1.jpg": "9e9555106c0d5fafbbc0d74d53eb87443fa3de44",
-        "presentation/source/out/back/s04_b2.jpg": "0e2c76f0dd6106d29c86ac8f34d0e199b5749551"
+        "presentation/source/out/back/s04_b0.jpg": "df0cb27432b16be236a0bfe6c78725cc8fc95281"
       },
       "automatic": true,
-      "createdAt": "2026-12-21T01:08:57.781Z"
-    },
-    {
-      "handoffId": "1d5f2da8-612b-4f91-b29d-245acedb48fe",
-      "thread": {
-        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
-      },
-      "taskId": "e47827be-4e9d-4171-bbb3-052d329c51df",
-      "changed": "Added a Q&A prep guide for the presentation. It has 59 likely professor and student questions, each with a short spoken answer and the person who should answer it. It also has a numbers cheat-sheet, a 30-second pitch, answering tactics and traps to avoid. All numbers come from report/latex.",
-      "left": "Optional: practise the Q&A aloud. The PowerPoint re-record is still pending.",
-      "risks": "presentation/ must stay uncommitted (public repo).",
-      "files": [
-        "presentation/Scan2Blend_QA_Prep.md",
-        "presentation/Scan2Blend_QA_Prep.pdf"
-      ],
-      "commit": "91c0abce65939661b1a30f177d0016cf5b5ba199",
-      "fileHashes": {
-        "presentation/Scan2Blend_QA_Prep.md": "3c431f120bee9744da7bb37e4a646e143e95e144",
-        "presentation/Scan2Blend_QA_Prep.pdf": "aac3ee708f741b2ed15255d0b17a159799d3dc10"
-      },
-      "automatic": false,
-      "createdAt": "2026-12-21T13:40:00.913Z"
+      "createdAt": "2026-12-21T13:40:12.217Z"
     }
   ],
   "activity": [
