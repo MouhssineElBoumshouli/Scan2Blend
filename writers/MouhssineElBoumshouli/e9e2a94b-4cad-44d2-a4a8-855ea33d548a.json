@@ -3,7 +3,7 @@
   "login": "MouhssineElBoumshouli",
   "displayName": "MouhssineElBoumshouli",
   "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
-  "lastSyncAt": "2026-12-23T18:09:08.589Z",
+  "lastSyncAt": "2026-12-30T17:22:52.743Z",
   "claims": [
     {
       "claimId": "0eed3df7-bdae-4004-919b-42940908af28",
@@ -34,7 +34,7 @@
       ],
       "note": "Phase 1 migration + Phase 2 Virtual Bad Scanner & CNN Dataset Factory",
       "claimedAt": "2026-12-17T23:12:31.519Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "bef7029a-cef4-42ec-82c0-dff8e56f2269",
@@ -50,7 +50,7 @@
       ],
       "note": "Add offline multi-scan augmentation and physics-consistent online 2D/3D CNN augmentations",
       "claimedAt": "2026-12-17T23:22:09.407Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "699552cc-5af4-41da-9c2b-d5ba77d80613",
@@ -73,7 +73,7 @@
       ],
       "note": "Phase 3: 2.5D Multi-View CNN, 3D Amodal Voxel CNN, primitive fitter -> Blender, Colab notebook & tests",
       "claimedAt": "2026-12-17T23:28:40.427Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "90604413-863a-48be-8f40-028fb78c7b41",
@@ -87,7 +87,7 @@
       ],
       "note": "Phase 4: Add Polycam Y-up + table/DBSCAN foreground isolation and test trained A100 model on real glass scan",
       "claimedAt": "2026-12-18T14:22:08.022Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "94c0ae99-3350-4b78-81f8-1d349390c69b",
@@ -101,7 +101,7 @@
       ],
       "note": "Build real-mesh preserving CNN -> Blender 5.3 editable pipeline (preserves 4K texture & exact geometry)",
       "claimedAt": "2026-12-18T14:33:13.731Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "c0f49db9-022f-4afe-857f-75dfcd1cebc2",
@@ -114,7 +114,7 @@
       ],
       "note": "Implement and test real textured scan Blender builder only",
       "claimedAt": "2026-12-18T14:35:02.411Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.743Z"
     },
     {
       "claimId": "da0801c7-f9df-410f-89db-f5410783b2c1",
@@ -130,7 +130,7 @@
       ],
       "note": "Fix object isolation when a small object is scanned in a whole room (bottle vs bed)",
       "claimedAt": "2026-12-18T16:44:01.644Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "65a462e6-f546-4d43-b86a-8b3af8102e4a",
@@ -147,7 +147,7 @@
       ],
       "note": "Same task: also cut the base straight and close it, fix preview framing",
       "claimedAt": "2026-12-18T16:46:11.230Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "44b2a4b8-a9a1-4dd5-af23-bb3c0d5bf089",
@@ -166,7 +166,7 @@
       ],
       "note": "Handle pre-cropped scans, fix lid hole, separate parts (cap/handle/lid) from the body",
       "claimedAt": "2026-12-18T17:22:31.747Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "8c32cb18-99b1-44fb-9048-c7604ccdf9fa",
@@ -186,7 +186,7 @@
       ],
       "note": "Same task, plus real_mesh_parts.py: each part becomes its own editable Blender object",
       "claimedAt": "2026-12-18T17:25:56.806Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "581c0b32-7666-4cb3-bd67-976603d7a839",
@@ -207,7 +207,7 @@
       ],
       "note": "Double-click local app for the class demo: drop a scan, see what the CNN finds, open in Blender",
       "claimedAt": "2026-12-18T17:32:06.892Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "e7d9187b-ae56-4e6f-a453-4e52cfe367b1",
@@ -231,7 +231,7 @@
       ],
       "note": "Redesign the app's interface and package it as a Windows installer with its own window",
       "claimedAt": "2026-12-18T17:52:40.800Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "31b9a234-3316-4ce1-b510-bfa8dc32a995",
@@ -254,7 +254,7 @@
       ],
       "note": "Add an Export button under Open in Blender that saves the .blend file",
       "claimedAt": "2026-12-18T22:48:06.841Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "5c576632-647d-45cb-8a4b-1e252fc54ab7",
@@ -277,7 +277,7 @@
       ],
       "note": "Polish before presenting: Blender file opens ready to edit, clear Blender version check, README and help",
       "claimedAt": "2026-12-18T23:08:41.104Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "fad49aed-7484-4004-ba83-a958f956c165",
@@ -300,7 +300,7 @@
       ],
       "note": "Add an Update button that downloads and installs new versions",
       "claimedAt": "2026-12-18T23:35:00.253Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "378a14bc-6150-40ba-a99a-e8eaa387a5ec",
@@ -315,7 +315,7 @@
       ],
       "note": "Science report: tests, figures, tables and the Word document",
       "claimedAt": "2026-12-19T00:32:10.259Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "07672eea-451e-4f30-8efe-df10681abcc8",
@@ -329,7 +329,7 @@
       ],
       "note": "Rebuild the report in LaTeX, each chapter on its own page, new cover picture, tray instead of jar",
       "claimedAt": "2026-12-19T01:07:34.516Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "6d88b162-9b4d-4bc5-83a6-dd4be426b51d",
@@ -343,7 +343,7 @@
       ],
       "note": "Test the unchanged method on new downloaded scans and add the results to the report",
       "claimedAt": "2026-12-19T01:41:06.093Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "0a62623e-4757-4f9a-a88d-d40136feddfa",
@@ -357,7 +357,7 @@
       ],
       "note": "Rework the report into a formal academic style with deeper scientific content",
       "claimedAt": "2026-12-19T01:52:07.551Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "ef64afcd-a0dc-4e38-b665-2367a9e33979",
@@ -370,7 +370,7 @@
       ],
       "note": "Class presentation of the project",
       "claimedAt": "2026-12-19T02:03:58.363Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "e2d1cff7-e7b0-42a7-803c-9b961656066a",
@@ -387,7 +387,7 @@
       ],
       "note": "Rewrite the speaker script in a casual voice and add a PowerPoint version",
       "claimedAt": "2026-12-19T15:07:18.832Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "501c26e4-20de-43b7-b080-2ba0949da310",
@@ -401,7 +401,7 @@
       ],
       "note": "Q&A prep guide for the presentation discussion",
       "claimedAt": "2026-12-21T13:37:31.528Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     },
     {
       "claimId": "5fa11185-4837-484d-b8ee-e9e5e1ac2921",
@@ -414,7 +414,7 @@
       ],
       "note": "Short Word summary of the project for the professor",
       "claimedAt": "2026-12-21T15:50:20.075Z",
-      "releasedAt": null
+      "releasedAt": "2026-12-30T17:22:52.727Z"
     }
   ],
   "tasks": [
@@ -1782,6 +1782,26 @@
         "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
       },
       "createdAt": "2026-12-21T15:53:00.263Z"
+    },
+    {
+      "activityId": "67ad92a7-7ded-4cbe-b859-a1afc481e000",
+      "kind": "claim.released",
+      "summary": "Released MouhssineElBoumshouli's claims on .gitignore, README.md, requirements.txt and 131 more: its chat was quiet for a week.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "69279a8c-1af5-4717-af0f-5faecb2f2559"
+      },
+      "createdAt": "2026-12-30T17:22:52.727Z"
+    },
+    {
+      "activityId": "33c4e584-fb63-4cff-b9f3-3e8d27039e06",
+      "kind": "claim.released",
+      "summary": "Released MouhssineElBoumshouli's claims on blender_scripts/build_real_mesh_blend.py: its chat was quiet for a week.",
+      "thread": {
+        "environmentId": "e9e2a94b-4cad-44d2-a4a8-855ea33d548a",
+        "threadId": "thread:delegated-task:command%3Amcp%3A70ba6022-c979-4942-a2fc-d1ed075c1d1e%3Adelegate-task%3Aastra-real-mesh-blend-01"
+      },
+      "createdAt": "2026-12-30T17:22:52.743Z"
     }
   ]
 }
